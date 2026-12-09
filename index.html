@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tick Risk Action Index | Schuyler County</title>
+<meta name="description" content="Check this week's tick level, do a full tick check, learn how to remove a tick, and track your tick-check habit. A Schuyler County pilot with Pivital Public Health Partnership.">
+<meta name="theme-color" content="#3E6B2F">
+<link rel="icon" type="image/png" href="images/13_schuyler-county-seal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Lilita+One&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   BRAND PALETTE (matches trailhead sign + pocket card)
+   ========================================================= */
+:root{
+  --brown:#3B2A1A;   /* text, dark accents */
+  --cream:#FFF4D6;   /* banners, cards */
+  --paper:#F3F1E7;   /* page background */
+  --rust:#9C3D20;    /* accent / headings */
+  --green:#3E6B2F;   /* Low, header, primary */
+  --amber:#EDA51A;   /* Moderate */
+  --orange:#E56B0C;  /* High */
+  --red:#CF4338;     /* Very High */
+
+  --ink:var(--brown);
+  --bg:var(--paper);
+  --card:#fff;
+  --line:rgba(59,42,26,.18);
+  --shadow:0 6px 18px rgba(59,42,26,.12);
+  --radius:18px;
+  --focus:#EDA51A;
+  --display:"Lilita One", "Poppins", system-ui, sans-serif;
+  --head:"Poppins", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html{font-size:100%; scroll-behavior:smooth;}
+html.ts-large{font-size:118.75%;}
+html.ts-xl{font-size:137.5%;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:1.125rem; line-height:1.55; -webkit-text-size-adjust:100%;}
+img{max-width:100%; height:auto; display:block}
+a{color:var(--rust); text-underline-offset:3px}
+h1,h2,h3{font-family:var(--head); line-height:1.2; margin:0 0 .5em}
+h2{font-size:clamp(1.6rem, 4.5vw, 2.2rem); font-weight:800}
+h3{font-size:1.3rem; font-weight:700}
+p{margin:0 0 1em}
+:focus-visible{outline:4px solid var(--focus); outline-offset:3px; border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--brown);color:#fff;padding:12px 16px;z-index:100;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ---------- Header ---------- */
+.site-header{background:var(--green); color:#fff; border-bottom:6px solid var(--cream);}
+.header-inner{max-width:1180px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px}
+.brand{display:flex; align-items:center; gap:10px; flex:1; min-width:0; text-decoration:none; color:#fff}
+.brand-logo{height:46px; width:auto; flex:none; background:var(--cream); border-radius:10px; padding:4px 8px}
+@media (max-width:480px){.brand-logo{height:34px; padding:3px 6px} .brand .brand-sub{white-space:normal; overflow:visible; letter-spacing:.08em; font-size:.68rem; line-height:1.25}}
+.brand-text{min-width:0}
+.brand-title{font-family:var(--display); font-size:clamp(1.2rem,4.6vw,1.8rem); letter-spacing:.02em; line-height:1.05; display:block}
+.brand-sub{font-family:var(--head); font-weight:600; font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; opacity:.92; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.settings-btn{flex:none; display:flex; align-items:center; gap:8px; min-height:52px; padding:8px 14px; border-radius:999px; border:3px solid var(--cream); background:var(--cream); color:var(--brown); font:700 1rem var(--head); cursor:pointer}
+.settings-btn svg{width:24px;height:24px}
+.settings-btn .lbl{display:none}
+@media (min-width:560px){.settings-btn .lbl{display:inline}}
+
+/* ---------- Tabs ---------- */
+.tabbar{position:sticky; top:0; z-index:30; background:var(--cream); border-bottom:3px solid var(--brown); box-shadow:0 4px 10px rgba(59,42,26,.12)}
+.tabs{max-width:1180px; margin:0 auto; display:flex; gap:6px; padding:8px 10px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin}
+.tab{scroll-snap-align:start; flex:1 0 auto; min-width:0; min-height:56px; white-space:nowrap; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 10px; border:3px solid transparent; border-radius:14px; background:transparent; color:var(--brown); font:700 .98rem var(--head); cursor:pointer}
+.tab:hover{background:#fff}
+.tab[aria-selected="true"]{background:var(--green); color:#fff; border-color:var(--brown)}
+.tabs-hint{max-width:1180px;margin:0 auto;padding:0 12px 6px;font-size:.8rem;color:var(--rust);font-weight:700}
+@media (min-width:900px){.tabs-hint{display:none}}
+
+/* ---------- Layout ---------- */
+main{max-width:1180px; margin:0 auto; padding:20px 16px 40px}
+.panel[hidden]{display:none}
+.panel-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 16px; margin-bottom:14px}
+.eyebrow{font:700 .85rem var(--head); letter-spacing:.22em; text-transform:uppercase; color:var(--rust); margin:0 0 4px}
+.lead{font-size:1.2rem; max-width:62ch}
+.card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); border:2px solid var(--line); padding:20px}
+.grid-2{display:grid; gap:18px}
+@media (min-width:880px){.grid-2{grid-template-columns:1fr 1fr}}
+.stack>*+*{margin-top:18px}
+.banner{background:var(--brown); color:var(--cream); font:700 1rem var(--head); letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:10px 22px; display:inline-block}
+figure{margin:0}
+figcaption, .credit{font-size:.85rem; color:#5d4a37; margin-top:6px; font-style:italic}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:10px 20px; border-radius:14px; border:3px solid var(--brown); background:var(--green); color:#fff; font:700 1.05rem var(--head); cursor:pointer; text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:var(--cream); color:var(--brown)}
+.btn.rust{background:var(--rust)}
+.btn.call{background:var(--red); font-size:1.15rem}
+.btn-row{display:flex; flex-wrap:wrap; gap:10px}
+.next-row{margin-top:28px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.pill{display:inline-block; padding:4px 12px; border-radius:999px; font:700 .85rem var(--head); background:var(--cream); border:2px solid var(--brown)}
+.pilot-badge{background:var(--green); color:#fff; border-color:var(--green)}
+
+/* ---------- Level colors ---------- */
+.lv-low{--lv:var(--green); --lvt:#fff}
+.lv-moderate{--lv:var(--amber); --lvt:var(--brown)}
+.lv-high{--lv:var(--orange); --lvt:var(--brown)}
+.lv-veryhigh{--lv:var(--red); --lvt:#fff}
+
+/* ---------- HERO / This Week ---------- */
+.hero{position:relative; border-radius:24px; overflow:hidden; box-shadow:var(--shadow); border:4px solid var(--brown); background:var(--brown)}
+.hero img{width:100%; height:clamp(290px,48vw,440px); object-fit:cover; opacity:.92}
+.hero-over{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:18px 18px 30px; background:linear-gradient(180deg,rgba(59,42,26,0) 25%,rgba(59,42,26,.85) 100%); color:#fff}
+.hero-over .welcome{font:700 clamp(.8rem,2.6vw,1.1rem) var(--head); letter-spacing:.35em; text-transform:uppercase}
+.hero-over h2{font-family:var(--display); font-weight:400; letter-spacing:.08em; font-size:clamp(1.9rem,7vw,3.4rem); margin:4px 0 0; color:var(--cream); text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.hero-credit{position:absolute; right:10px; top:10px; background:rgba(59,42,26,.75); color:#fff; font-size:.75rem; padding:3px 8px; border-radius:8px}
+
+.meter-wrap{background:var(--cream); border:4px solid var(--brown); border-radius:22px; padding:18px 14px 12px; margin-top:-14px; position:relative; z-index:2; box-shadow:var(--shadow)}
+.meter-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 12px; margin-bottom:10px}
+.meter-top .where{font:800 1rem var(--head); letter-spacing:.12em; text-transform:uppercase}
+.meter{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:var(--amber); padding:8px; border:3px solid var(--brown); border-radius:10px}
+.seg{position:relative; min-height:64px; display:flex; align-items:center; justify-content:center; text-align:center; border:3px solid var(--brown); border-radius:6px; font:800 clamp(.85rem,3.2vw,1.35rem) var(--head); background:var(--lv); color:var(--lvt); box-shadow:4px 4px 0 rgba(59,42,26,.35); padding:4px; opacity:.55; filter:saturate(.75)}
+.seg.on{opacity:1; filter:none; transform:translateY(-3px); outline:4px solid var(--brown); outline-offset:2px}
+.seg.on::before{content:""; position:absolute; top:-26px; left:50%; transform:translateX(-50%); border:13px solid transparent; border-top:18px solid var(--brown)}
+.dots{display:grid; grid-template-columns:repeat(4,1fr); text-align:center; margin-top:8px; font-size:1.1rem; letter-spacing:.2em; color:var(--brown)}
+.dots span{font-family:monospace}
+.level-now{display:grid; gap:16px; margin-top:18px}
+@media (min-width:880px){.level-now{grid-template-columns:1.1fr 1fr}}
+.level-callout{border-left:12px solid var(--lv); }
+.level-callout .big{font-family:var(--display); font-size:clamp(2rem,7vw,2.8rem); color:var(--brown); line-height:1}
+.level-callout .tag{display:inline-block; background:var(--lv); color:var(--lvt); padding:4px 14px; border-radius:999px; font:800 1rem var(--head); border:2px solid var(--brown); margin:6px 0 10px}
+.steps-box{border-radius:var(--radius); overflow:hidden; border:4px solid var(--brown); background:var(--cream)}
+.steps-box .sbh{background:#f4c56b; font:800 1.05rem var(--head); text-transform:uppercase; padding:10px 16px; color:var(--brown); letter-spacing:.03em}
+.steps-cols{display:grid}
+@media (min-width:600px){.steps-cols{grid-template-columns:1fr 1fr}}
+.steps-cols>div{padding:14px 18px}
+.every{background:#d4e6a0}
+.extra{background:#f39a52}
+.extra.muted{background:#f1ddc4}
+.steps-cols h3{font-size:1.15rem; margin-bottom:6px}
+.steps-cols ul{margin:0; padding-left:1.2em}
+.steps-cols li{margin:4px 0}
+.status-chip{display:inline-block; font:700 .8rem var(--head); padding:2px 10px; border-radius:999px; background:var(--brown); color:#fff; margin-bottom:6px}
+
+/* Quick links */
+.quick{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+@media (min-width:700px){.quick{grid-template-columns:repeat(3,1fr)}}
+.quick button{min-height:84px; border:3px solid var(--brown); border-radius:16px; background:#fff; color:var(--brown); font:700 1.05rem var(--head); display:flex; align-items:center; gap:10px; padding:10px 14px; text-align:left; cursor:pointer}
+.quick button .ico{font-size:1.8rem}
+.quick button small{display:block; font:400 .85rem var(--body)}
+.quick button:hover{background:var(--cream)}
+
+/* ---------- MAP ---------- */
+.map-layout{display:grid; gap:18px}
+@media (min-width:880px){.map-layout{grid-template-columns:1.15fr 1fr; align-items:start}}
+.map-box{background:var(--paper); border:3px solid var(--brown); border-radius:var(--radius); padding:8px; position:relative}
+.map-box svg{width:100%; height:auto; display:block}
+.county{stroke:#fff; stroke-width:2; stroke-linejoin:round; cursor:pointer; transition:filter .15s}
+.county:hover, .county:focus{filter:brightness(1.12); outline:none}
+.county.sel{stroke:var(--brown); stroke-width:4}
+.county:focus-visible{stroke:#000; stroke-width:5}
+.clabel{font:700 11px var(--head); pointer-events:none; text-anchor:middle; dominant-baseline:middle}
+.legend{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:.9rem}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:20px; height:20px; border-radius:5px; border:2px solid var(--brown); background:var(--lv); display:inline-block}
+.county-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; margin-top:12px}
+.county-list button{min-height:52px; border:3px solid var(--brown); border-radius:12px; background:#fff; color:var(--brown); font:700 .95rem var(--head); cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px; text-align:left}
+.county-list button i{width:16px; height:16px; border-radius:50%; background:var(--lv); border:2px solid var(--brown); flex:none}
+.county-list button[aria-pressed="true"]{background:var(--cream); outline:3px solid var(--brown)}
+.info-panel h3{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.map-note{font-size:.8rem; color:#5d4a37; margin-top:6px}
+.rec h3{font-size:1.1rem; margin-bottom:4px}
+
+/* ---------- CHECK ---------- */
+.check-layout{display:grid; gap:18px}
+@media (min-width:880px){.check-layout{grid-template-columns:minmax(260px,380px) 1fr}}
+.body-wrap{background:var(--cream); border:3px solid var(--brown); border-radius:var(--radius); padding:10px; position:relative}
+.body-wrap svg{width:100%; max-width:340px; margin:0 auto; display:block}
+.hs{cursor:pointer}
+.hs .ring{fill:rgba(237,165,26,.35); stroke:var(--orange); stroke-width:3}
+.hs .num{font:800 12px var(--head); fill:var(--brown); text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.hs.done .ring{fill:var(--green); stroke:var(--brown)}
+.hs.done .num{fill:#fff}
+.hs:focus{outline:none}
+.hs:focus-visible .ring{stroke:#000; stroke-width:5}
+.hs.active .ring{stroke:var(--rust); stroke-width:5}
+@keyframes pulse{0%,100%{r:13}50%{r:16}}
+.hs:not(.done) .ring{animation:pulse 1.8s ease-in-out infinite}
+.area-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px}
+.area-btn{min-height:60px; display:flex; align-items:center; gap:10px; padding:8px 12px; border:3px solid var(--brown); border-radius:14px; background:#fff; color:var(--brown); font:700 1rem var(--head); text-align:left; cursor:pointer}
+.area-btn .n{flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--amber); border:2px solid var(--brown); font-size:.9rem}
+.area-btn[aria-pressed="true"]{background:#e3efd2}
+.area-btn[aria-pressed="true"] .n{background:var(--green); color:#fff}
+.area-btn[aria-pressed="true"] .n::after{content:"✓"}
+.area-btn[aria-pressed="true"] .n span{display:none}
+.progress{display:flex; align-items:center; gap:16px}
+.ring-svg{width:96px; height:96px; flex:none}
+.ring-svg .bg{fill:none; stroke:#e6dcc4; stroke-width:12}
+.ring-svg .fg{fill:none; stroke:var(--green); stroke-width:12; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset .4s}
+.ring-svg text{font:800 20px var(--head); fill:var(--brown); text-anchor:middle; dominant-baseline:central}
+.bar{height:16px; background:#e6dcc4; border-radius:99px; overflow:hidden; border:2px solid var(--brown)}
+.bar>i{display:block; height:100%; background:var(--green); width:0; transition:width .4s}
+.tip-box{background:#fff8e6; border:3px dashed var(--amber); border-radius:14px; padding:12px 16px; min-height:90px}
+.done-msg{background:var(--green); color:#fff; border:4px solid var(--brown); border-radius:var(--radius); padding:18px; text-align:center}
+.done-msg h3{font-family:var(--display); font-weight:400; font-size:1.8rem; color:var(--cream)}
+.remind{display:grid; gap:10px}
+@media (min-width:600px){.remind{grid-template-columns:1fr 1fr}}
+.remind label{display:flex; gap:12px; align-items:flex-start; background:#fff; border:3px solid var(--brown); border-radius:14px; padding:12px 14px; cursor:pointer; min-height:60px}
+.remind input{width:28px; height:28px; accent-color:var(--green); flex:none; margin-top:2px}
+.video{position:relative; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; border:3px solid var(--brown); background:#000}
+.video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+
+/* ---------- FOUND ONE ---------- */
+.stepper{background:#fff; border:3px solid var(--brown); border-radius:var(--radius); overflow:hidden}
+.step-dots{display:flex; gap:6px; padding:12px; background:var(--cream); border-bottom:3px solid var(--brown); overflow-x:auto}
+.step-dots button{flex:1 0 auto; min-width:52px; min-height:52px; border-radius:12px; border:3px solid var(--brown); background:#fff; font:800 1.1rem var(--head); color:var(--brown); cursor:pointer}
+.step-dots button[aria-current="step"]{background:var(--rust); color:#fff}
+.step-dots button.seen{background:#e3efd2}
+.step-dots button.seen[aria-current="step"]{background:var(--rust)}
+.step-body{padding:18px 20px; display:grid; gap:16px}
+@media (min-width:760px){.step-body{grid-template-columns:1fr 1fr; align-items:center}}
+.step-num{font-family:var(--display); font-size:3rem; color:var(--rust); line-height:1}
+.step-body ul{padding-left:1.2em; margin:0 0 10px}
+.dont{background:#fde5e1; border-left:8px solid var(--red); padding:10px 14px; border-radius:10px; font-size:1rem}
+.step-nav{display:flex; justify-content:space-between; gap:10px; padding:0 20px 18px}
+.contact-card{background:var(--brown); color:var(--cream); border-radius:var(--radius); padding:20px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between}
+.contact-card h3{color:#fff}
+
+/* ---------- LOG ---------- */
+.log-today{width:100%; min-height:72px; border:3px solid var(--brown); border-radius:16px; background:var(--cream); color:var(--brown); font:800 1.2rem var(--head); cursor:pointer; padding:10px 16px}
+.log-today[aria-pressed="true"]{background:var(--green); color:#fff}
+.days{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+.day{min-height:84px; border:3px solid var(--brown); border-radius:14px; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; cursor:pointer; color:var(--brown); font-family:var(--head); padding:6px 2px}
+.day .dn{font-weight:800; font-size:.9rem}
+.day .dd{font-size:.8rem; font-family:var(--body)}
+.day .st{font-size:1.5rem; line-height:1; height:1.6rem}
+.day.done{background:var(--green); color:#fff}
+.day.today{outline:4px solid var(--amber); outline-offset:2px}
+.day:disabled{opacity:.45; cursor:default}
+.log-summary{font:700 1.1rem var(--head); color:var(--rust); margin:14px 0 0}
+.cal-card{max-width:640px; margin:18px auto 0; border:4px solid var(--brown); border-radius:24px; overflow:hidden; background:#fff; box-shadow:var(--shadow)}
+.cal-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 14px; background:var(--green); background-image:linear-gradient(135deg, rgba(255,255,255,.08) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.08) 50%, rgba(255,255,255,.08) 75%, transparent 75%); background-size:28px 28px; border-bottom:4px solid var(--amber)}
+.cal-title-wrap{text-align:center}
+.cal-eyebrow{display:block; font:700 .75rem var(--head); letter-spacing:.2em; text-transform:uppercase; color:var(--cream); opacity:.9}
+.cal-top h3{margin:0; font:400 clamp(1.6rem,6vw,2.2rem)/1.1 var(--display); color:#fff; letter-spacing:.03em}
+.cal-nav{min-width:52px; min-height:52px; border-radius:50%; border:3px solid var(--cream); background:var(--cream); font:800 1.3rem var(--head); color:var(--brown); cursor:pointer}
+.cal-nav:disabled{opacity:.35; cursor:default}
+.cal-progress{padding:14px 16px 4px; background:var(--cream); border-bottom:2px dashed rgba(59,42,26,.2)}
+.cal-progress-text{display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; font-family:var(--head); margin-bottom:8px}
+.cal-progress-text b{font-size:1.1rem}
+.cal-progress-text span{font-size:.9rem; color:var(--rust); font-weight:700}
+.cal-progress-bar{height:14px; border-radius:99px; background:#e6dcc4; border:2px solid var(--brown); overflow:hidden; margin-bottom:12px}
+.cal-progress-bar i{display:block; height:100%; width:0; background:repeating-linear-gradient(90deg,var(--green) 0 14px,#4c7f3a 14px 28px); transition:width .4s}
+.cal-body{padding:12px 12px 14px; background:var(--cream)}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+.cal-dow{margin-bottom:6px; text-align:center; font:800 .78rem var(--head); color:var(--brown); text-transform:uppercase; letter-spacing:.06em}
+.cal-dow .we{color:var(--rust)}
+.cal-day{aspect-ratio:1; min-height:40px; border:2px solid rgba(59,42,26,.18); border-radius:12px; background:#fff; color:var(--brown); font:700 .95rem var(--head); cursor:pointer; position:relative; padding:0; display:grid; place-items:center; transition:transform .12s, box-shadow .12s}
+.cal-day:hover:not(:disabled){transform:translateY(-2px); box-shadow:0 4px 0 rgba(59,42,26,.25)}
+.cal-day.we{background:#fffaf0}
+.cal-day .num{position:absolute; top:4px; left:6px; font-size:.75rem; line-height:1}
+.cal-day .dot{width:56%; aspect-ratio:1; border-radius:50%; border:2px dashed rgba(59,42,26,.25); display:grid; place-items:center; font-size:1.25rem; font-weight:800}
+.cal-day.done{border-color:var(--green); background:#e3efd2}
+.cal-day.done .dot{border:0; background:var(--green); color:#fff; box-shadow:0 2px 0 rgba(59,42,26,.35)}
+.cal-day.today{border:3px solid var(--amber); box-shadow:0 0 0 3px rgba(237,165,26,.3)}
+.cal-day.today .num{color:var(--rust); font-weight:800}
+.cal-day:disabled{opacity:.4; cursor:default; background:transparent; border-style:dashed}
+.cal-day:disabled .dot{display:none}
+.cal-blank{visibility:hidden}
+.cal-legend{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:12px; font-size:.9rem}
+.cal-legend span{display:inline-flex; align-items:center; gap:6px}
+.cal-legend i{width:20px; height:20px; border-radius:50%; display:inline-grid; place-items:center; font-style:normal; font-size:.7rem}
+.k-done{background:var(--green); color:#fff}
+.k-today{border:3px solid var(--amber); border-radius:6px!important}
+.k-open{border:2px dashed rgba(59,42,26,.4)}
+@media (max-width:420px){.cal-day .num{font-size:.65rem; top:3px; left:4px} .cal-day .dot{font-size:.8rem} .cal-grid{gap:4px}}
+/* ---------- STORIES ---------- */
+.testimonial{position:relative; background:var(--brown); color:var(--cream); border-radius:28px; padding:56px 26px 30px; overflow:hidden; border:6px solid var(--amber); box-shadow:var(--shadow)}
+.testimonial::before{content:"“"; position:absolute; top:-30px; left:14px; font:400 11rem/1 var(--display); color:var(--orange); opacity:.9}
+.testimonial::after{content:""; position:absolute; right:-40px; bottom:-40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,var(--green) 0 55%,transparent 56%); opacity:.55}
+.testimonial blockquote{margin:0; position:relative; z-index:1}
+.testimonial blockquote p{font-family:var(--display); font-size:clamp(1.8rem,6vw,3rem); line-height:1.15; color:#fff; margin:0 0 18px}
+.testimonial .who{position:relative; z-index:1; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.testimonial .who .avatar{width:54px; height:54px; border-radius:50%; background:var(--amber); color:var(--brown); display:grid; place-items:center; font:800 1.3rem var(--head); border:3px solid var(--cream)}
+.testimonial .who .avatar-photo{width:88px; height:88px; border-radius:50%; object-fit:cover; border:4px solid var(--amber); flex:none}
+.testimonial .who b{display:block; font:800 1.15rem var(--head); color:#fff}
+.testimonial .src{position:relative; z-index:1; margin-top:18px; padding-top:14px; border-top:2px dashed rgba(255,244,214,.45); font-size:1.05rem}
+.testimonial .who-role{font-size:1.15rem}
+.testimonial .src a{font-size:1.15rem}
+.testimonial .src a{color:var(--amber)}
+.lesson{display:grid; gap:12px}
+@media (min-width:700px){.lesson{grid-template-columns:repeat(3,1fr)}}
+.lesson div{background:#fff; border:3px solid var(--brown); border-top:12px solid var(--lc,var(--green)); border-radius:14px; padding:14px}
+
+/* ---------- CARD ---------- */
+.flip{perspective:1400px; max-width:560px; margin:0 auto}
+.flip-inner{position:relative; aspect-ratio:1163/668; transition:transform .7s; transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:14px; overflow:hidden; box-shadow:0 10px 24px rgba(59,42,26,.28)}
+.face img{width:100%; height:100%; object-fit:cover}
+.face.back{transform:rotateY(180deg)}
+.size-note{text-align:center; font-size:.9rem; margin-top:10px}
+.card-text{width:100%; min-height:300px; font:1rem/1.5 var(--body); border:3px solid var(--brown); border-radius:14px; padding:12px; background:#fff; color:var(--brown); resize:vertical}
+.copied{font-weight:700; color:var(--green); min-height:1.5em}
+.card-html{background:var(--cream); border:3px solid var(--brown); border-radius:var(--radius); padding:16px}
+.card-html h3{color:var(--rust)}
+#printArea{display:none}
+
+/* ---------- Settings dialog ---------- */
+dialog{border:4px solid var(--brown); border-radius:22px; padding:0; max-width:min(520px,94vw); width:100%; background:var(--paper); color:var(--ink)}
+dialog::backdrop{background:rgba(59,42,26,.55)}
+.dlg-head{background:var(--green); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center}
+.dlg-head h2{font-size:1.4rem; margin:0}
+.dlg-body{padding:18px}
+.seg-choice{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 0 18px}
+.seg-choice button{min-height:64px; border:3px solid var(--brown); border-radius:14px; background:#fff; color:var(--brown); font-family:var(--head); font-weight:700; cursor:pointer}
+.seg-choice button[aria-pressed="true"]{background:var(--green); color:#fff}
+.switch{display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; border:3px solid var(--brown); border-radius:14px; padding:12px 14px; min-height:64px; width:100%; font:700 1.05rem var(--head); color:var(--brown); cursor:pointer}
+.switch .track{width:64px; height:36px; border-radius:99px; background:#cbbfa6; position:relative; flex:none; border:2px solid var(--brown)}
+.switch .track::after{content:""; position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%; background:#fff; border:2px solid var(--brown); transition:left .2s}
+.switch[aria-checked="true"] .track{background:var(--green)}
+.switch[aria-checked="true"] .track::after{left:31px}
+.icon-btn{min-width:52px; min-height:52px; border-radius:50%; border:3px solid var(--cream); background:transparent; color:#fff; font-size:1.5rem; cursor:pointer}
+
+/* ---------- Footer ---------- */
+footer{background:var(--brown); color:var(--cream); margin-top:20px}
+.foot{max-width:1180px; margin:0 auto; padding:26px 16px 34px; display:grid; gap:22px}
+@media (min-width:880px){.foot{grid-template-columns:1fr 1fr; align-items:end}}
+footer a{color:var(--amber)}
+footer h2{font-size:1.25rem; color:#fff}
+footer ol{padding-left:1.2em; margin:0; font-size:.92rem}
+footer li{margin:5px 0}
+.foot-logos{display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--cream); padding:10px 14px; border-radius:14px}
+.foot-logos img{height:48px; width:auto}
+.logo-link{display:inline-flex; align-items:center; border-radius:8px; transition:transform .15s}
+.logo-link:hover{transform:translateY(-2px)}
+.cornell-lockup{display:inline-flex; align-items:center; gap:8px; padding-left:14px; border-left:2px solid rgba(59,42,26,.25)}
+.cornell-lockup img:last-child{height:40px}
+@media (max-width:480px){.cornell-lockup{border-left:0; padding-left:0}}
+.credits summary{cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:8px 16px; border:2px solid var(--cream); border-radius:999px; font:700 1rem var(--head); color:#fff}
+.credits summary::-webkit-details-marker{display:none}
+.credits summary::after{content:"＋"; font-size:1.1rem}
+.credits[open] summary::after{content:"−"}
+.credits summary span{opacity:.75; font-weight:600}
+.credits ol{margin-top:12px}
+@media print{.credits ol{display:block}}
+.foot-call{font:800 1.3rem var(--head); color:#fff; text-decoration:none}
+
+
+/* ---------- WHERE (layout from v8, brand palette) ---------- */
+.w-hero{display:flex; align-items:center; gap:18px; background:var(--brown); color:var(--cream); border-radius:var(--radius); border:4px solid var(--brown); padding:18px 20px; margin-bottom:18px; box-shadow:var(--shadow)}
+.w-hero h2{color:var(--cream); margin:0 0 4px}
+.w-hero p{margin:0}
+.w-hero .eyebrow{color:var(--amber)}
+.w-locator{width:118px; flex:none}
+.w-locator .state{fill:rgba(255,244,214,.3)}
+.w-locator .region{fill:var(--amber)}
+.w-locator text{fill:rgba(255,244,214,.85); font:26px var(--body)}
+@media (max-width:520px){.w-locator{width:84px}}
+.w-grid{display:grid; gap:18px; margin-bottom:18px}
+@media (min-width:880px){.w-grid{grid-template-columns:1fr 1fr; align-items:start}}
+.w-seg{background:#fff; border:3px solid var(--brown); border-radius:var(--radius); padding:18px}
+.w-seg h2{margin-bottom:4px}
+.w-lede{color:#5d4a37; margin-bottom:12px}
+.w-pills{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+.w-pills span{display:inline-flex; align-items:center; gap:6px; border:2px solid var(--brown); border-radius:999px; padding:3px 10px 3px 5px; background:var(--cream); font:700 .82rem var(--head)}
+.w-pills i{width:16px; height:16px; border-radius:50%; background:var(--lv); border:2px solid var(--brown)}
+.w-pills small{font-size:.6rem; letter-spacing:.05em}
+.w-pilot-key{background:transparent!important; border:2.5px dashed var(--brown)!important}
+.w-mapframe{background:var(--paper); border:2px solid var(--line); border-radius:14px; padding:10px; max-width:460px; margin:0 auto}
+.w-mapframe svg{width:100%; height:auto; display:block}
+.w-result{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center; margin-top:14px; padding:14px; border-radius:14px; background:var(--cream); border:3px solid var(--lv,var(--brown))}
+.w-badge{min-width:84px; text-align:center; border-radius:12px; padding:8px 6px; background:var(--lv); color:var(--lvt); font:800 .78rem var(--head); border:2px solid var(--brown)}
+.w-badge b{display:block; font:400 1.8rem/1 var(--display); margin-bottom:2px}
+.w-result h3{margin:0 0 4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.w-result p{margin:0 0 6px; font-size:1rem}
+.w-result .btn{min-height:46px; padding:6px 14px; font-size:.95rem; margin-top:4px}
+.w-tally{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px}
+.w-tally div{border-radius:12px; padding:8px 4px; text-align:center; background:var(--lv); color:var(--lvt); font:700 .78rem var(--head); border:2px solid var(--brown)}
+.w-tally b{display:block; font:400 1.8rem/1.1 var(--display)}
+.w-signshot{border:6px solid var(--brown); border-radius:14px; overflow:hidden; background:var(--brown)}
+.w-sites{list-style:none; margin:0; padding:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.w-sites li{border:3px solid var(--brown); border-radius:14px; overflow:hidden; background:var(--cream); display:flex; flex-direction:column}
+.w-sites .ph{height:110px; background:linear-gradient(135deg,#b7cf8a,#6f9a55) center/cover no-repeat; display:grid; place-items:center; font-size:2.4rem}
+.w-sites .tx{padding:10px 12px 12px; font-size:.95rem; line-height:1.35; flex:1}
+.w-sites .tx b{display:block; font-family:var(--head)}
+.w-sites .tx span{display:block; color:#5d4a37; font-size:.85rem; margin-top:2px}
+.w-site-link{display:flex; flex-direction:column; flex:1; color:inherit; text-decoration:none}
+.w-site-link:hover .ph{filter:brightness(1.08)}
+.w-site-link:hover .maplink{text-decoration:underline}
+.w-sites .maplink{display:block; margin-top:8px; font:700 .85rem var(--head); color:var(--green)}
+.w-sites .tx{display:block}
+.w-sites .cr{font-size:.72rem; font-style:italic; color:#5d4a37; padding:0 12px 8px}
+.w-callout{display:flex; gap:12px; align-items:flex-start; margin-top:14px; padding:12px 14px; border-radius:14px; background:#e3efd2; border:2px solid var(--green)}
+.w-callout > span:first-child{font-size:1.5rem; line-height:1}
+.w-callout b{display:block; font-family:var(--head)}
+.pilot-ring{fill:none; stroke:var(--brown); stroke-width:2.5; stroke-dasharray:6 4; pointer-events:none}
+html.hc .w-hero{background:#000}
+html.hc .w-seg, html.hc .w-sites li{border-color:#000}
+html.hc .w-lede, html.hc .w-sites .tx span, html.hc .w-sites .cr{color:#000}
+html.hc .w-callout{background:#fff; border-color:#000}
+
+/* =========================================================
+   HIGH CONTRAST MODE
+   ========================================================= */
+html.hc{--ink:#000; --bg:#fff; --card:#fff; --line:#000; --paper:#fff; --cream:#fff; --brown:#000; --rust:#7a1f05; --green:#1f4a12; --amber:#b86f00; --orange:#b54100; --red:#a3150c; --focus:#0050ff; --shadow:none}
+html.hc body{background:#fff; color:#000}
+html.hc .lv-moderate, html.hc .lv-high{--lvt:#fff}
+html.hc .every, html.hc .extra, html.hc .extra.muted, html.hc .steps-box .sbh{background:#fff}
+html.hc .steps-cols>div{border-top:3px solid #000}
+html.hc .hero-over{background:rgba(0,0,0,.8)}
+html.hc .card, html.hc .rec, html.hc .tip-box, html.hc .stat{border:3px solid #000}
+html.hc figcaption, html.hc .credit, html.hc .map-note{color:#000; font-style:normal}
+html.hc a{text-decoration:underline; text-decoration-thickness:2px}
+html.hc .tab[aria-selected="true"]{background:#000; color:#fff; text-decoration:underline}
+html.hc .seg{opacity:.35}
+html.hc .seg.on{opacity:1}
+html.hc .testimonial{background:#000; border-color:#000}
+html.hc .testimonial::after, html.hc .testimonial::before{display:none}
+html.hc footer{background:#000; color:#fff}
+html.hc footer a{color:#ffd84a}
+html.hc .credits summary{border-color:#fff}
+html.hc .site-header{background:#000}
+html.hc .tabbar{background:#fff; border-bottom-color:#000}
+html.hc .hs .ring{fill:#fff; stroke:#000}
+html.hc .hs.done .ring{fill:#1f4a12}
+html.hc .cal-day{border-color:#000; background:#fff}
+html.hc .cal-top{background:#000}
+html.hc .cal-progress, html.hc .cal-body{background:#fff}
+html.hc .brand-logo{background:#fff}
+html.hc .settings-btn{background:#fff; color:#000; border-color:#fff}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+@media print{
+  .site-header, .tabbar, .tabs-hint, footer, .next-row, .btn, .btn-row, dialog, .video{display:none!important}
+  body{background:#fff}
+  body.printing-card > *:not(#printArea){display:none!important}
+  body.printing-card #printArea{display:block!important}
+  #printArea .pc{width:3.5in; height:2in; border:1px dashed #888; margin:0 0 .25in 0; page-break-inside:avoid}
+  #printArea .pc img{width:100%; height:100%; object-fit:cover}
+  #printArea p{font:10pt Arial, sans-serif; margin:0 0 .15in}
+  @page{margin:.5in}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#this-week" data-go="this-week">
+      <img class="brand-logo" src="images/12_pivital-logo.png" alt="Pivital Public Health Partnership">
+      <span class="brand-text">
+        <span class="brand-title">Tick Risk Action Index</span>
+        <span class="brand-sub">Finger Lakes Region · New York State</span>
+      </span>
+    </a>
+    <button class="settings-btn" id="openSettings" aria-haspopup="dialog" aria-controls="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 19h2.2l1.1-3h5.4l1.1 3H15L10.4 6H7.6L3 19Zm4-5 2-5.5 2 5.5H7Zm10.5-6v3h-3v2h3v3h2v-3h3v-2h-3V8h-2Z"/></svg>
+      <span class="lbl">Display</span>
+      <span class="sr-only">settings: text size and high contrast</span>
+    </button>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabs" role="tablist" id="tablist">
+    <button class="tab" role="tab" id="tab-this-week" aria-controls="this-week" data-tab="this-week">This Week</button>
+    <button class="tab" role="tab" id="tab-check" aria-controls="check" data-tab="check">Tick Check</button>
+    <button class="tab" role="tab" id="tab-found" aria-controls="found" data-tab="found">Remove a Tick</button>
+    <button class="tab" role="tab" id="tab-log" aria-controls="log" data-tab="log">My Check Log</button>
+    <button class="tab" role="tab" id="tab-stories" aria-controls="stories" data-tab="stories">Hiker Stories</button>
+    <button class="tab" role="tab" id="tab-where" aria-controls="where" data-tab="where">County Map</button>
+    <button class="tab" role="tab" id="tab-signs" aria-controls="signs" data-tab="signs">Trail Signs</button>
+    <button class="tab" role="tab" id="tab-card" aria-controls="card" data-tab="card">Pocket Card</button>
+  </div>
+  <div class="tabs-hint" aria-hidden="true">Swipe for more sections →</div>
+</nav>
+
+<main id="main">
+
+<!-- =====================================================
+     1. THIS WEEK
+     ===================================================== -->
+<section class="panel" id="this-week" role="tabpanel" aria-labelledby="tab-this-week" tabindex="-1">
+  <div class="hero">
+    <img src="images/01_hero_watkins-glen.jpg" alt="Stone staircase climbing through the gorge at Watkins Glen State Park, surrounded by autumn leaves" fetchpriority="high">
+    <span class="hero-credit">Photo: New York State Parks</span>
+    <div class="hero-over">
+      <span class="welcome">Welcome to the trail</span>
+      <h2>This Week’s Tick Level</h2>
+    </div>
+  </div>
+
+  <div class="meter-wrap" aria-labelledby="meterTitle">
+    <div class="meter-top">
+      <span class="where" id="meterTitle"><span id="meterCounty">Schuyler County</span> · <span id="weekLabel"></span></span>
+      <span class="pill pilot-badge" id="meterPilot">★ Pilot County</span>
+    </div>
+    <div class="meter" id="meter" role="img" aria-label=""></div>
+    <div class="dots" aria-hidden="true"><span>■</span><span>■■</span><span>■■■</span><span>■■■■</span></div>
+  </div>
+
+  <div class="level-now">
+    <div class="card level-callout" id="levelCallout" aria-live="polite"></div>
+    <div class="steps-box">
+      <div class="sbh">Before every hike: check the level, do the steps</div>
+      <div class="steps-cols">
+        <div class="every">
+          <span class="status-chip">Always</span>
+          <h3>Every Visit (about 2 min)</h3>
+          <ul>
+            <li>Shower and check for ticks within 2 hours</li>
+            <li>Check knees, armpits, waist &amp; hair</li>
+            <li>Check your pets</li>
+          </ul>
+        </div>
+        <div class="extra" id="extraBox">
+          <span class="status-chip" id="extraChip">Do these this week</span>
+          <h3>Moderate, High or Very High?</h3>
+          <ul>
+            <li>Use bug spray for ticks (DEET or picaridin)</li>
+            <li>Tuck your pants into your socks</li>
+            <li>Stay in the middle of the trail</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Finger Lakes tick levels</p>
+        <h2 style="margin:0">Pick a county</h2>
+      </div>
+      <span class="pill">Tap a county on the map or in the list</span>
+    </div>
+    <div class="map-layout">
+      <div>
+        <div class="map-box" id="levelMap"></div>
+        <div class="legend" aria-hidden="true">
+          <span class="lv-low"><i></i>Low</span>
+          <span class="lv-moderate"><i></i>Moderate</span>
+          <span class="lv-high"><i></i>High</span>
+          <span class="lv-veryhigh"><i></i>Very High</span>
+          <span>★ Pilot county</span>
+        </div>
+        <p class="map-note">Simplified map, not to scale. <span id="dataNote"></span></p>
+      </div>
+      <div>
+        <div class="info-panel card" id="levelInfo" aria-live="polite"></div>
+        <div class="county-list" id="levelList" role="group" aria-label="Choose a county"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:22px">
+    <div class="card">
+      <p class="eyebrow">Where to next?</p>
+      <h2>Quick links</h2>
+      <div class="quick">
+        <button data-go="check"><span class="ico" aria-hidden="true">🔍</span><span>Tick Check<small>Step-by-step body check</small></span></button>
+        <button data-go="found"><span class="ico" aria-hidden="true">🩹</span><span>Remove a Tick<small>Found one? Do this</small></span></button>
+        <button data-go="log"><span class="ico" aria-hidden="true">📅</span><span>My Check Log<small>Mark the days you checked</small></span></button>
+        <button data-go="stories"><span class="ico" aria-hidden="true">💬</span><span>Hiker Stories<small>A hiker’s experience</small></span></button>
+        <button data-go="where"><span class="ico" aria-hidden="true">🗺️</span><span>County Map<small>Tick levels by county</small></span></button>
+        <button data-go="signs"><span class="ico" aria-hidden="true">🪧</span><span>Trail Signs<small>The sign and where to find it</small></span></button>
+        <button data-go="card"><span class="ico" aria-hidden="true">🪪</span><span>Pocket Card<small>Print or copy</small></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-row"><span></span><button class="btn" data-go="check">Next: Tick Check →</button></div>
+</section>
+
+<!-- =====================================================
+     2. CHECK
+     ===================================================== -->
+<section class="panel" id="check" role="tabpanel" aria-labelledby="tab-check" tabindex="-1" hidden>
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Every visit · about 2 minutes</p>
+      <h2>Do a full tick check</h2>
+      <p class="lead">Tap each body area once you’ve checked it. Ticks like warm, hidden spots, so look closely and use a mirror or ask someone to help with places you can’t see.</p>
+    </div>
+  </div>
+
+  <div class="check-layout">
+    <div class="body-wrap">
+      <svg id="bodySvg" viewBox="0 0 220 440" role="group" aria-label="Body diagram. Select each area after checking it.">
+        <!-- body illustration -->
+        <g aria-hidden="true">
+          <!-- legs -->
+          <path d="M84 282 L80 412 Q80 420 90 420 L104 420 L108 300 Z" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <path d="M136 282 L140 412 Q140 420 130 420 L116 420 L112 300 Z" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <path d="M78 416 h30 v10 h-34 q-2-8 4-10Z M142 416 h-30 v10 h34 q2-8-4-10Z" fill="#3B2A1A"/>
+          <!-- arms -->
+          <path d="M70 100 Q52 106 50 140 L42 250 Q40 262 50 262 Q58 262 58 250 L68 150 Z" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <path d="M150 100 Q168 106 170 140 L178 250 Q180 262 170 262 Q162 262 162 250 L152 150 Z" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <!-- neck -->
+          <rect x="100" y="76" width="20" height="22" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <!-- torso skin -->
+          <path d="M70 98 Q110 88 150 98 L146 232 L74 232 Z" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <!-- tank top -->
+          <path d="M80 98 Q92 96 96 98 Q110 118 124 98 Q128 96 140 98 L146 206 L74 206 Z" fill="#3E6B2F" stroke="#3B2A1A" stroke-width="2"/>
+          <!-- belly button -->
+          <circle cx="110" cy="218" r="2.2" fill="#8a5a3a"/>
+          <!-- shorts -->
+          <path d="M74 230 L146 230 L144 300 L112 300 L110 268 L108 300 L76 300 Z" fill="#9C3D20" stroke="#3B2A1A" stroke-width="2"/>
+          <rect x="74" y="228" width="72" height="8" fill="#3B2A1A"/>
+          <!-- head -->
+          <ellipse cx="78" cy="56" rx="6" ry="10" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <ellipse cx="142" cy="56" rx="6" ry="10" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <ellipse cx="110" cy="52" rx="32" ry="34" fill="#D9A57A" stroke="#3B2A1A" stroke-width="2"/>
+          <path d="M78 48 Q80 14 110 14 Q142 14 142 48 Q134 30 110 30 Q88 30 78 48Z" fill="#3B2A1A"/>
+          <circle cx="99" cy="55" r="3" fill="#3B2A1A"/><circle cx="121" cy="55" r="3" fill="#3B2A1A"/>
+          <path d="M100 70 Q110 77 120 70" stroke="#3B2A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="hotspots"></g>
+      </svg>
+      <p class="credit" style="text-align:center">Illustration: Tick Risk Action Index</p>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="progress">
+          <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="bg" cx="50" cy="50" r="40"/>
+            <circle class="fg" id="ringFg" cx="50" cy="50" r="40" stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
+            <text x="50" y="50" id="ringTxt">0/8</text>
+          </svg>
+          <div style="flex:1">
+            <h3 style="margin-bottom:6px">Your progress</h3>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="checkBar"><i id="checkBarFill"></i></div>
+            <p id="checkCount" style="margin:6px 0 0" aria-live="polite">0 of 8 areas checked</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box" id="areaTip" aria-live="polite"><b>Tip:</b> Tap a numbered circle or a button below to mark an area checked and see where ticks like to hide.</div>
+
+      <div class="area-list" id="areaList" role="group" aria-label="Body areas to check"></div>
+
+      <div class="done-msg" id="doneMsg" hidden tabindex="-1">
+        <h3>Tick check complete! 🎉</h3>
+        <p style="margin:0 0 12px">Great job. You checked every spot ticks like to hide. Finding ticks early helps stop Lyme disease before it starts.</p>
+        <div class="btn-row" style="justify-content:center">
+          <button class="btn alt" id="logToday">Add today to my log</button>
+          <button class="btn alt" data-go="found">Found a tick? Remove it →</button>
+        </div>
+      </div>
+
+      <div class="btn-row"><button class="btn alt" id="resetCheck">Start a new check</button></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px">Don’t forget</h3>
+  <div class="remind">
+    <label><input type="checkbox" id="rShower"><span><b>Shower within 2 hours</b> of coming indoors. It can wash off ticks that haven’t attached yet and is a good time to do your check.</span></label>
+    <label><input type="checkbox" id="rPets"><span><b>Check your pets.</b> Look in and around ears, around eyes, under the collar, under the front legs, between back legs and toes, and around the tail.</span></label>
+    <label><input type="checkbox" id="rClothes"><span><b>Check your gear and clothes.</b> Tumble-dry clothes on high heat for 10 minutes to kill ticks you might have brought home.</span></label>
+    <label><input type="checkbox" id="rKids"><span><b>Check kids too.</b> Help children check their hair, ears, and the backs of their knees.</span></label>
+  </div>
+
+  <div class="grid-2" style="margin-top:26px">
+    <div>
+      <h3>Watch: How to do a tick check</h3>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/mwAHhOwqeX4" title="How To Do A Tick Check, Harvard Health Publishing" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="credit">Video: “How To Do A Tick Check,” Harvard Health Publishing. <a href="https://youtu.be/mwAHhOwqeX4" target="_blank" rel="noopener">Open on YouTube</a></p>
+    </div>
+    <figure>
+      <h3>Ticks can be tiny</h3>
+      <img src="images/03_ticks-on-fingertip.jpg" alt="Four ticks on a fingertip showing life stages from a tiny larva and poppy-seed-sized nymph to adults" loading="lazy" style="border-radius:var(--radius); border:3px solid var(--brown)">
+      <figcaption>Young ticks (nymphs) can be as small as a poppy seed, so look carefully. Photo courtesy: California Department of Public Health.</figcaption>
+    </figure>
+  </div>
+
+  <div class="next-row"><button class="btn alt" data-go="this-week">← This Week</button><button class="btn" data-go="found">Next: Remove a Tick →</button></div>
+</section>
+
+<!-- =====================================================
+     3. FOUND ONE
+     ===================================================== -->
+<section class="panel" id="found" role="tabpanel" aria-labelledby="tab-found" tabindex="-1" hidden>
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Stay calm · remove it soon</p>
+      <h2>Found an attached tick?</h2>
+      <p class="lead">Removing a tick quickly lowers your chance of getting sick. Follow these five steps.</p>
+    </div>
+  </div>
+
+  <div class="stepper" id="stepper">
+    <div class="step-dots" id="stepDots" role="group" aria-label="Choose a step"></div>
+    <div class="step-body" id="stepBody" aria-live="polite"></div>
+    <div class="step-nav">
+      <button class="btn alt" id="stepPrev">← Back</button>
+      <button class="btn" id="stepNext">Next step →</button>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:22px">
+    <figure class="card">
+      <h3>The four removal steps</h3>
+      <img src="images/04_tick-removal-four-steps.jpg" alt="Four illustrated panels: 1 grasp the tick near the skin with fine-tipped tweezers, 2 tweezers close to the skin, 3 pull straight up with steady pressure, 4 wash the bite area" loading="lazy">
+      <figcaption>Source: Centers for Disease Control and Prevention (CDC).</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="card">
+        <h3>Watch: How to remove a tick</h3>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/S4Ny5YJh6Ws" title="How to remove a tick (video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="credit" id="removalVideoCredit">Video via YouTube. <a href="https://youtu.be/S4Ny5YJh6Ws" target="_blank" rel="noopener">Open on YouTube</a></p>
+      </div>
+      <div class="contact-card">
+        <div>
+          <h3 style="margin:0">Questions? Call Schuyler County Public Health</h3>
+        </div>
+        <a class="btn call" href="tel:+16075358140">📞 Call (607) 535-8140</a>
+      </div>
+      <p style="font-size:.95rem">If you have trouble breathing, a drooping face, a very bad headache, or chest pain, call <b>911</b>.</p>
+    </div>
+  </div>
+
+  <div class="next-row"><button class="btn alt" data-go="check">← Tick Check</button><button class="btn" data-go="log">Next: My Check Log →</button></div>
+</section>
+
+<!-- =====================================================
+     4. LOG
+     ===================================================== -->
+<section class="panel" id="log" role="tabpanel" aria-labelledby="tab-log" tabindex="-1" hidden>
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Build the habit</p>
+      <h2>My Check Log</h2>
+      <p class="lead">Did your tick check? Tap the button or a day to mark it. Tap again to undo. Saved only on this device.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <button class="log-today" id="logTodayBtn" aria-pressed="false"></button>
+    <h3 style="margin:18px 0 8px">This week</h3>
+    <div class="days" id="days" role="group" aria-label="This week"></div>
+    <p class="log-summary" id="logSummary" aria-live="polite"></p>
+  </div>
+
+  <div class="cal-card">
+    <div class="cal-top">
+      <button class="cal-nav" id="calPrev" aria-label="Previous month">←</button>
+      <div class="cal-title-wrap">
+        <span class="cal-eyebrow">My tick-check calendar</span>
+        <h3 id="calTitle" aria-live="polite"></h3>
+      </div>
+      <button class="cal-nav" id="calNext" aria-label="Next month">→</button>
+    </div>
+    <div class="cal-progress">
+      <div class="cal-progress-text"><b id="calCount"></b><span id="calPct"></span></div>
+      <div class="cal-progress-bar" aria-hidden="true"><i id="calBar"></i></div>
+    </div>
+    <div class="cal-body">
+      <div class="cal-grid cal-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="we">Sat</span><span class="we">Sun</span></div>
+      <div class="cal-grid" id="calGrid" role="group" aria-label="Calendar"></div>
+      <div class="cal-legend"><span><i class="k-done">✓</i>Checked</span><span><i class="k-today"></i>Today</span><span><i class="k-open"></i>Tap to mark</span></div>
+    </div>
+  </div>
+
+  <div class="next-row"><button class="btn alt" data-go="found">← Remove a Tick</button><button class="btn" data-go="stories">Next: Hiker Stories →</button></div>
+</section>
+
+<!-- =====================================================
+     5. STORIES
+     ===================================================== -->
+<section class="panel" id="stories" role="tabpanel" aria-labelledby="tab-stories" tabindex="-1" hidden>
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Hiker stories</p>
+      <h2>Lyme can sneak up on you</h2>
+      <p class="lead">Early signs of Lyme disease are easy to brush off as tiredness or a hot day. A quick tick check after every hike helps you catch problems early.</p>
+    </div>
+  </div>
+
+  <figure class="testimonial">
+    <blockquote>
+      <p>I attributed my initial unwellness to the heat.</p>
+    </blockquote>
+    <figcaption class="who" style="color:inherit; font-style:normal; margin:0">
+      <img class="avatar-photo" src="images/22_heidi-smith.jpg" alt="Heidi Smith" width="88" height="88">
+      <span><b>Heidi Smith</b><span class="who-role">Appalachian Trail hiker</span><br><small style="opacity:.75">Photo: The Trek</small></span>
+    </figcaption>
+    <div class="src">
+      Source: Heidi Smith, “<a href="https://thetrek.co/appalachian-trail/i-got-lyme-disease-on-the-appalachian-trail/" target="_blank" rel="noopener">I Got Lyme Disease on the Appalachian Trail</a>,” <i>The Trek</i>, August 2, 2024.
+    </div>
+  </figure>
+
+  <div class="lesson" style="margin-top:22px">
+    <div style="--lc:var(--orange)"><h3>Know the signs</h3><p style="margin:0">Fever, chills, tiredness, aches or a rash in the weeks after a hike? Call your doctor and mention ticks.</p></div>
+    <div style="--lc:var(--red)"><h3>No rash? Still check</h3><p style="margin:0">Not everyone gets a rash, and many people never see the tick that bit them.</p></div>
+    <div style="--lc:var(--green)"><h3>Keep hiking</h3><p style="margin:0">Enjoy the trail, protect yourself and your family, and leave the ticks behind.</p></div>
+  </div>
+
+  <figure class="card" style="margin-top:22px">
+    <img src="images/02_older-women-hiking.jpg" alt="A group of smiling older women hiking with trekking poles on a forest trail" loading="lazy" style="border-radius:12px; width:100%; max-height:420px; object-fit:cover">
+    <figcaption>Hikers of every age can build the tick-check habit. Photo: Washington Trails Association.</figcaption>
+  </figure>
+
+  <div class="next-row"><button class="btn alt" data-go="log">← My Check Log</button><button class="btn" data-go="where">Next: County Map →</button></div>
+</section>
+
+<!-- =====================================================
+     6. WHERE
+     ===================================================== -->
+<section class="panel" id="where" role="tabpanel" aria-labelledby="tab-where" tabindex="-1" hidden>
+  <div class="w-hero">
+    <div style="flex:1">
+      <p class="eyebrow">Finger Lakes Region</p>
+      <h2>Tick levels by county</h2>
+      <p>Tap your county to see this week’s level and what to do. <b>Schuyler County</b> is the pilot county for the Tick Risk Action Index.</p>
+    </div>
+    <svg class="w-locator" viewBox="420 40 285 225" role="img" aria-label="Location of the Finger Lakes region within New York State">
+          <path class="state" d="M696,231 L690,230 L686,227 L686,225 L685,227 L681,227 L670,235 L653,235 L652,237 L642,236 L640,238 L635,237 L635,228 L641,224 L639,221 L641,180 L648,158 L649,118 L645,115 L645,104 L643,97 L644,90 L647,87 L647,76 L645,73 L646,54 L593,54 L581,60 L567,72 L558,83 L550,86 L549,89 L544,91 L543,94 L549,100 L549,104 L546,105 L549,110 L549,118 L547,120 L540,121 L529,130 L500,132 L496,129 L488,127 L468,127 L451,132 L451,140 L453,141 L453,144 L456,146 L457,154 L451,158 L448,164 L442,166 L427,177 L427,188 L577,188 L581,192 L581,194 L584,194 L587,197 L588,207 L591,211 L598,214 L603,219 L627,233 L627,238 L623,245 L623,248 L617,250 L616,255 L621,252 L639,252 L654,249 L655,247 L661,246 L663,242 L668,238 L673,238 L677,240 L683,234 L690,234 Z"/>
+          <path class="region" d="M488,127 L488,136 L490,138 L491,146 L489,148 L489,159 L486,164 L492,164 L493,166 L497,167 L496,188 L536,188 L536,177 L531,176 L531,164 L533,162 L530,157 L530,129 L526,131 L500,132 L496,129 Z"/>
+          <text x="562" y="262" text-anchor="middle">New York</text>
+        </svg>
+  </div>
+
+  <div class="w-grid">
+    <div class="w-seg">
+      <p class="eyebrow">1 · Find your county</p>
+      <div class="w-pills" aria-hidden="true">
+        <span class="lv-low"><i></i>Low <small>■</small></span>
+        <span class="lv-moderate"><i></i>Moderate <small>■■</small></span>
+        <span class="lv-high"><i></i>High <small>■■■</small></span>
+        <span class="lv-veryhigh"><i></i>Very High <small>■■■■</small></span>
+        <span><i class="w-pilot-key"></i>Pilot county</span>
+      </div>
+      <div class="w-mapframe" id="whereMap"></div>
+      <div class="w-result" id="whereInfo" aria-live="polite"></div>
+    </div>
+
+    <div class="w-seg">
+      <p class="eyebrow">2 · This week across the region</p>
+      <div class="w-tally" id="whereTally" aria-label="Number of counties at each level"></div>
+      <div class="county-list" id="whereList" role="group" aria-label="Choose a county"></div>
+      <p class="map-note" id="whereNote"></p>
+    </div>
+  </div>
+
+  <div class="next-row"><button class="btn alt" data-go="stories">← Hiker Stories</button><button class="btn" data-go="signs">Next: Trail Signs →</button></div>
+</section>
+
+<!-- =====================================================
+     TRAIL SIGNS
+     ===================================================== -->
+<section class="panel" id="signs" role="tabpanel" aria-labelledby="tab-signs" tabindex="-1" hidden>
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Schuyler County pilot</p>
+      <h2>Trail signs</h2>
+      <p class="lead">See what the tick level sign looks like and where to find it.</p>
+    </div>
+  </div>
+  <div class="w-grid">
+    <div class="w-seg">
+      <p class="eyebrow">1 · On the trail</p>
+      <h2>Look for this sign</h2>
+      <p class="w-lede">Posted at trailheads with a pointer that moves to the current level, like a fire danger sign.</p>
+      <figure class="w-signshot"><img src="images/05_trailhead-sign.jpg" alt="The trailhead sign: Welcome to the trail, Schuyler County. This week’s tick level with Low, Moderate, High and Very High, the every-visit steps, the extra steps for Moderate, High and Very High, and a QR code to this website" loading="lazy"></figure>
+      <figure style="margin-top:14px"><img src="images/06_mockup_sign-at-trailhead.jpg" alt="The Schuyler County tick level sign posted at a wooded trailhead" loading="lazy" style="border-radius:14px"><figcaption>Look for this sign at Schuyler County trailheads. It shows the same weekly level as this page.</figcaption></figure>
+    </div>
+
+    <div class="w-seg">
+      <p class="eyebrow">2 · Where you’ll see it</p>
+      <h2>Sign locations</h2>
+      <p class="w-lede">Starting at these Schuyler County trailheads.</p>
+      <ul class="w-sites" id="whereSites"></ul>
+      <div class="w-callout"><span aria-hidden="true">🪪</span><span><b>Free pocket cards</b>At trailheads and through Pivital partners (Schuyler County Public Health, Office for the Aging). <a href="#card" data-go="card">See the card →</a></span></div>
+    </div>
+  </div>
+
+  <div class="next-row"><button class="btn alt" data-go="where">← County Map</button><button class="btn" data-go="card">Next: Pocket Card →</button></div>
+</section>
+
+<!-- =====================================================
+     7. CARD
+     ===================================================== -->
+<section class="panel" id="card" role="tabpanel" aria-labelledby="tab-card" tabindex="-1" hidden>
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Take it with you</p>
+      <h2>Tick prevention pocket card</h2>
+      <p class="lead">Print it, or copy the text into your phone’s notes. It fits perfectly into your wallet, too!</p>
+    </div>
+  </div>
+
+  <div class="flip" id="flip">
+    <div class="flip-inner">
+      <div class="face front"><img src="images/09_pocket-card-front.jpg" alt="Pocket card front: Schuyler County. Before every hike, check the level, do the steps. Check the sign for this week's tick level: Low, Moderate, High, Very High. Every visit, for all levels: shower and check body within 2 hours (knees, arms, waist, hair) and check your pets. For Moderate, High or Very High levels: use bug spray for ticks (DEET or picaridin), tuck your pants into your socks, stay mid-trail."></div>
+      <div class="face back"><img src="images/10_pocket-card-back.jpg" alt="Pocket card back: Found a tick? Use fine-tipped tweezers close to the skin, pull straight up with steady pressure, clean the bite area and wash your hands. Have a rash or fever in the next few weeks? Call your doctor. Enjoy the trail, leave the ticks behind. Schuyler County Public Health (607) 535-8140. Scan the trailhead sign or this QR code for this week's live tick level."></div>
+    </div>
+  </div>
+  <p class="size-note" id="sideNote">Showing: <b>Front</b></p>
+  <div class="btn-row" style="justify-content:center; margin-top:10px">
+    <button class="btn" id="flipBtn">↻ Flip card</button>
+    <button class="btn rust" id="printBtn">🖨️ Print wallet card</button>
+    <button class="btn alt" id="copyBtn">📋 Copy as text</button>
+  </div>
+  <p class="copied" id="copied" aria-live="polite" style="text-align:center"></p>
+
+  <div class="grid-2" style="margin-top:22px">
+    <div class="card-html">
+      <h3>Card text</h3>
+      <label for="cardText" class="sr-only">Pocket card text</label>
+      <textarea class="card-text" id="cardText" readonly></textarea>
+    </div>
+    <figure class="card">
+      <img src="images/11_mockup_pocket-card-in-hand.jpg" alt="Hands holding the printed pocket card, with a stack of cards on a desk" loading="lazy" style="border-radius:12px">
+      <figcaption>Print on card stock, cut along the dashed lines, and fold or glue front to back.</figcaption>
+    </figure>
+  </div>
+
+  <div class="next-row"><button class="btn alt" data-go="signs">← Trail Signs</button><button class="btn" data-go="this-week">Back to This Week ↑</button></div>
+</section>
+</main>
+
+<!-- Printable wallet card (only shown when printing) -->
+<div id="printArea" aria-hidden="true">
+  <p>Tick Risk Action Index pocket card. Cut along the dashed lines (3.5 × 2 in).</p>
+  <div class="pc"><img src="images/09_pocket-card-front.jpg" alt=""></div>
+  <div class="pc"><img src="images/10_pocket-card-back.jpg" alt=""></div>
+</div>
+
+<!-- Display settings -->
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="dlg-head">
+    <h2 id="setTitle">Display settings</h2>
+    <button class="icon-btn" id="closeSettings" aria-label="Close display settings">✕</button>
+  </div>
+  <div class="dlg-body">
+    <h3 id="tsLabel">Text size</h3>
+    <div class="seg-choice" role="group" aria-labelledby="tsLabel">
+      <button data-ts="regular" aria-pressed="true" style="font-size:1rem">Aa<br>Regular</button>
+      <button data-ts="large" aria-pressed="false" style="font-size:1.15rem">Aa<br>Large</button>
+      <button data-ts="xl" aria-pressed="false" style="font-size:1.3rem">Aa<br>Extra large</button>
+    </div>
+    <button class="switch" role="switch" aria-checked="false" id="hcSwitch"><span>High-contrast mode</span><span class="track" aria-hidden="true"></span></button>
+    <p style="font-size:.9rem; margin:14px 0 0">Your choices are saved on this device.</p>
+    <div class="btn-row" style="margin-top:14px"><button class="btn" id="doneSettings">Done</button></div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="foot">
+    <div class="stack">
+      <div class="foot-logos">
+        <a class="logo-link" href="https://www.schuylercountyny.gov" target="_blank" rel="noopener"><img src="images/13_schuyler-county-seal.png" alt="Schuyler County, New York website (opens in a new tab)"></a>
+        <a class="logo-link" href="https://pivitalphp.org" target="_blank" rel="noopener"><img src="images/12_pivital-logo.png" alt="Pivital Public Health Partnership website (opens in a new tab)"></a>
+        <a class="logo-link cornell-lockup" href="https://publichealth.cornell.edu" target="_blank" rel="noopener"><img src="images/21_cornell-seal.png" alt=""><img src="images/20_cornell-public-health-logo.png" alt="Cornell University Public Health website (opens in a new tab)"></a>
+      </div>
+      <div>
+        <h2>Questions?</h2>
+        <p style="margin:0">Schuyler County Public Health</p>
+        <a class="foot-call" href="tel:+16075358140">Call: (607) 535-8140</a>
+      </div>
+      <p style="font-size:.9rem; margin:0">Enjoy the trail. Leave the ticks behind. This website gives general prevention information and is not medical advice. If you feel sick after a tick bite, call your doctor.</p>
+    </div>
+    <div>
+      <details class="credits">
+        <summary>Image credits &amp; sources <span>(23)</span></summary>
+      <ol>
+        <li>Photo (This Week): Watkins Glen State Park. New York State Parks. <a href="https://parks.ny.gov/sites/default/files/styles/1x1_900/public/2025-10/WatkinsGlen_Drone_102424-20.jpg.webp" target="_blank" rel="noopener">parks.ny.gov</a></li>
+        <li>Photo (Hiker Stories): Hikers at Cherry Creek Falls. Washington Trails Association. <a href="https://www.wta.org/news/magazine/features/photos/18-joan-ruth-kathy-traudi-cherry-creek-falls.jpg" target="_blank" rel="noopener">wta.org</a></li>
+        <li>Photo (Trail Signs): Catharine Valley Trail. <a href="https://images.squarespace-cdn.com/content/v1/599b13ba03596eb2ff4adcb2/1642708407390-Y07DARZILNL943ZXYG5A/Catharine+Valley+Trail.jpg" target="_blank" rel="noopener">squarespace-cdn.com</a></li>
+        <!-- TODO: add the source for images/07_finger-lakes-national-forest.jpg -->
+        <li>Photo (Trail Signs): Finger Lakes National Forest.</li>
+        <li>Photo (Trail Signs): Queen Catharine Marsh. Explore Watkins Glen. <a href="https://www.explorewatkinsglen.com/wp-content/uploads/sites/114/bb-plugin/cache/Z092988_1-landscape-57a39334d036c3bb8623f2e89beeb9de-i71umbpoa30x.jpg" target="_blank" rel="noopener">explorewatkinsglen.com</a></li>
+        <li>Illustration (Remove a Tick, step 1): Tick under a magnifying glass with tweezers. Cleveland Clinic. <a href="https://assets.clevelandclinic.org/transform/fefb900f-b564-4020-a197-e21162f14fd6/magnify-tick-tweezers-1658937052" target="_blank" rel="noopener">clevelandclinic.org</a></li>
+        <li>Illustration (Remove a Tick, step 3): Washing the bite area. TickTalk. <a href="https://www.ticktalk.org/wp-content/uploads/2021/04/TickRemoval_Step4.jpg" target="_blank" rel="noopener">ticktalk.org</a></li>
+        <li>Illustration (Remove a Tick, step 5): Lyme disease symptoms. Heiden Orthopedics. <a href="https://heidenortho.com/wp-content/uploads/2023/08/AdobeStock_279816606-scaled.jpeg" target="_blank" rel="noopener">heidenortho.com</a></li>
+        <li>Photo (Remove a Tick, step 4): Tick in a sealed bag. Bug Bite Thing. <a href="https://www.bugbitething.com/cdn/shop/files/2_6b817433-7ac4-4261-b2c9-d5d48a44e8f6.png?v=1747671779&amp;width=1080" target="_blank" rel="noopener">bugbitething.com</a></li>
+        <li id="removalVideoSource">Video (Remove a Tick): How to remove a tick. YouTube. <a href="https://youtu.be/S4Ny5YJh6Ws" target="_blank" rel="noopener">youtu.be/S4Ny5YJh6Ws</a></li>
+        <li>Photo (Tick Check): Ticks on a fingertip. California Department of Public Health.</li>
+        <li>Illustration (Remove a Tick): Tick removal steps. Centers for Disease Control and Prevention. <a href="https://www.cdc.gov/ticks/after-a-tick-bite/index.html" target="_blank" rel="noopener">cdc.gov</a></li>
+        <li>Illustration (pocket card): Kaiser Permanente. Source file: Healthwise. <a href="https://ixbapi.healthwise.net/Resource/15.1/en-us/media/medical/hw/hwkb17_005.jpg" target="_blank" rel="noopener">healthwise.net</a></li>
+        <li>Illustration (trailhead sign): iStockphoto vector, Happy active elderly couple with backpacks traveling, hiking trail. <a href="https://media.istockphoto.com/id/1486751098/vector/happy-active-elderly-couple-with-backpacks-traveling-hiking-trail-grandmother-and.jpg" target="_blank" rel="noopener">istockphoto.com</a></li>
+        <li>Illustration (trailhead sign): Magnific free vector, Hand drawn explorer with backpack background. <a href="https://img.magnific.com/free-vector/hand-drawn-explorer-with-backpack-background_23-2148182593.jpg" target="_blank" rel="noopener">magnific.com</a></li>
+        <li>Logo: Schuyler County, New York. <a href="https://www.schuylercountyny.gov/ImageRepository/Document?documentID=11931" target="_blank" rel="noopener">schuylercountyny.gov</a></li>
+        <li>Photo (Hiker Stories): Heidi Smith. The Trek. <a href="https://thetrek.co/appalachian-trail/i-got-lyme-disease-on-the-appalachian-trail/" target="_blank" rel="noopener">thetrek.co</a></li>
+        <li>Logo and seal: Public Health, Cornell University.</li>
+        <li>Logo: Pivital Public Health Partnership. <a href="https://pivitalphp.org/wp-content/themes/pivital/images/logo.png" target="_blank" rel="noopener">pivitalphp.org</a></li>
+        <li>Video: How To Do A Tick Check. Harvard Health Publishing, YouTube. <a href="https://youtu.be/mwAHhOwqeX4" target="_blank" rel="noopener">youtu.be/mwAHhOwqeX4</a></li>
+        <li>Testimonial: Heidi Smith, “I Got Lyme Disease on the Appalachian Trail,” The Trek, 2024. <a href="https://thetrek.co/appalachian-trail/i-got-lyme-disease-on-the-appalachian-trail/" target="_blank" rel="noopener">thetrek.co</a></li>
+        <li>Trailhead sign, sign mockup and pocket card: Tick Risk Action Index designs made in Canva.</li>
+        <li>Design tool used (sign and card): Canva. <a href="https://www.canva.com" target="_blank" rel="noopener">canva.com</a></li>
+      </ol>
+      </details>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   WEEKLY DATA: edit these values each week
+   level options: "low" | "moderate" | "high" | "veryhigh"
+   ========================================================= */
+const WEEK_LABEL = "Week of Dec 7, 2026";
+const DATA_NOTE  = "Sample levels for the pilot.";
+const COUNTIES = {
+  monroe:     {name:"Monroe",     seat:"Rochester",    level:"low"},
+  wayne:      {name:"Wayne",      seat:"Lyons",        level:"moderate"},
+  livingston: {name:"Livingston", seat:"Geneseo",      level:"moderate"},
+  ontario:    {name:"Ontario",    seat:"Canandaigua",  level:"high"},
+  seneca:     {name:"Seneca",     seat:"Waterloo",     level:"high"},
+  yates:      {name:"Yates",      seat:"Penn Yan",     level:"high"},
+  steuben:    {name:"Steuben",    seat:"Bath",         level:"veryhigh"},
+  schuyler:   {name:"Schuyler",   seat:"Watkins Glen", level:"high", pilot:true},
+  chemung:    {name:"Chemung",    seat:"Elmira",       level:"moderate"}
+};
+
+const LEVELS = {
+  low:{n:1,name:"Low",
+    meaning:"Few ticks are active right now, but they can still be found in grass, brush and leaf litter.",
+    todo:"Do the Every Visit steps after each hike."},
+  moderate:{n:2,name:"Moderate",
+    meaning:"Ticks are active along trail edges, in tall grass and in leaf litter.",
+    todo:"Do the Every Visit steps, plus bug spray, tucked-in pants and staying mid-trail."},
+  high:{n:3,name:"High",
+    meaning:"Many ticks are active, including young ticks (nymphs) as small as a poppy seed that are easy to miss.",
+    todo:"Do every step on every hike: bug spray, pants tucked in, stay mid-trail, and a full check within 2 hours."},
+  veryhigh:{n:4,name:"Very High",
+    meaning:"Tick activity is at its peak. Expect ticks on any trail with grass, brush or leaves.",
+    todo:"Do every step on every hike, and check yourself again during long hikes."}
+};
+const LV_ORDER = ["low","moderate","high","veryhigh"];
+
+/* ---------- safe storage ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v);}catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* =========================================================
+   TABS
+   ========================================================= */
+const TAB_IDS = ["this-week","check","found","log","stories","where","signs","card"];
+function showTab(id, focus, keepUrl){
+  if(!TAB_IDS.includes(id)) id = "this-week";
+  document.querySelectorAll(".tab").forEach(t=>{
+    const on = t.dataset.tab===id;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    if(on){ const bar=t.parentElement; bar.scrollLeft = t.offsetLeft - (bar.clientWidth - t.offsetWidth)/2; }
+  });
+  document.querySelectorAll(".panel").forEach(p=> p.hidden = p.id!==id);
+  if(!keepUrl && location.hash !== "#"+id) history.replaceState(null,"","#"+id);
+  window.scrollTo({top:0, behavior:"instant"});
+  if(focus) document.getElementById(id).focus({preventScroll:true});
+}
+document.getElementById("tablist").addEventListener("click", e=>{
+  const t = e.target.closest(".tab"); if(t) showTab(t.dataset.tab, true);
+});
+document.getElementById("tablist").addEventListener("keydown", e=>{
+  const tabs=[...document.querySelectorAll(".tab")];
+  const i = tabs.indexOf(document.activeElement); if(i<0) return;
+  let n=null;
+  if(e.key==="ArrowRight") n=(i+1)%tabs.length;
+  if(e.key==="ArrowLeft")  n=(i-1+tabs.length)%tabs.length;
+  if(e.key==="Home") n=0; if(e.key==="End") n=tabs.length-1;
+  if(n!==null){ e.preventDefault(); tabs[n].focus(); showTab(tabs[n].dataset.tab,false); }
+});
+document.addEventListener("click", e=>{
+  const g = e.target.closest("[data-go]");
+  if(g){ e.preventDefault(); showTab(g.dataset.go, true); }
+});
+window.addEventListener("hashchange", ()=> showTab(location.hash.slice(1)));
+
+/* =========================================================
+   DISPLAY SETTINGS
+   ========================================================= */
+const dlg = document.getElementById("settings");
+function applySettings(){
+  const s = store.get("tra-display", {ts:"regular", hc:false});
+  const h = document.documentElement;
+  h.classList.toggle("ts-large", s.ts==="large");
+  h.classList.toggle("ts-xl", s.ts==="xl");
+  h.classList.toggle("hc", !!s.hc);
+  document.querySelectorAll("[data-ts]").forEach(b=> b.setAttribute("aria-pressed", b.dataset.ts===s.ts));
+  document.getElementById("hcSwitch").setAttribute("aria-checked", !!s.hc);
+}
+document.getElementById("openSettings").onclick = ()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); };
+const closeDlg = ()=>{ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); document.getElementById("openSettings").focus(); };
+document.getElementById("closeSettings").onclick = closeDlg;
+document.getElementById("doneSettings").onclick = closeDlg;
+dlg.addEventListener("click", e=>{ if(e.target===dlg) closeDlg(); });
+document.querySelectorAll("[data-ts]").forEach(b=> b.onclick = ()=>{
+  const s = store.get("tra-display", {ts:"regular", hc:false}); s.ts=b.dataset.ts; store.set("tra-display", s); applySettings();
+});
+document.getElementById("hcSwitch").onclick = ()=>{
+  const s = store.get("tra-display", {ts:"regular", hc:false}); s.hc=!s.hc; store.set("tra-display", s); applySettings();
+};
+
+/* =========================================================
+   THIS WEEK: meter, callout, steps
+   ========================================================= */
+let selectedLevelCounty = "schuyler";
+function renderMeter(key){
+  const c = COUNTIES[key], lv = LEVELS[c.level];
+  document.getElementById("weekLabel").textContent = WEEK_LABEL;
+  document.getElementById("meterCounty").textContent = c.name + " County";
+  document.getElementById("meterPilot").hidden = !c.pilot;
+  const m = document.getElementById("meter");
+  m.innerHTML = LV_ORDER.map(k=>`<div class="seg lv-${k} ${k===c.level?'on':''}">${LEVELS[k].name}</div>`).join("");
+  m.setAttribute("aria-label", `${c.name} County tick level this week: ${lv.name}, level ${lv.n} of 4.`);
+  document.getElementById("levelCallout").className = "card level-callout lv-"+c.level;
+  document.getElementById("levelCallout").innerHTML =
+    `<p class="eyebrow">${c.name} County · ${WEEK_LABEL}</p>
+     <div class="big">${lv.name}</div>
+     <span class="tag">Level ${lv.n} of 4 ${"■".repeat(lv.n)}</span>
+     <p><b>What it means:</b> ${lv.meaning}</p>
+     <p style="margin:0"><b>What to do:</b> ${lv.todo}</p>`;
+  const extra = document.getElementById("extraBox"), chip = document.getElementById("extraChip");
+  const needed = c.level!=="low";
+  extra.classList.toggle("muted", !needed);
+  chip.textContent = needed ? "Do these this week" : "Not needed at Low, but still smart";
+}
+
+/* =========================================================
+   MAP (shared by This Week and Where)
+   ========================================================= */
+const SHAPES = {
+  monroe:"M91,1 L90,51 L104,51 L106,53 L99,72 L106,74 L106,84 L135,84 L139,88 L137,95 L176,94 L176,75 L178,73 L196,73 L195,22 L177,27 L171,31 L165,31 L147,21 L134,9 Z",
+  wayne:"M309,10 L303,15 L281,20 L270,26 L255,25 L248,22 L225,22 L218,24 L200,23 L200,75 L239,74 L241,76 L241,80 L310,78 L310,71 L313,67 Z",
+  ontario:"M267,85 L240,85 L237,82 L237,78 L219,80 L180,80 L180,99 L178,101 L165,101 L167,103 L169,117 L166,121 L162,121 L162,140 L158,142 L160,159 L177,159 L180,162 L179,180 L196,181 L196,162 L198,160 L200,150 L208,138 L265,138 L264,116 L267,113 Z",
+  seneca:"M310,82 L271,84 L271,115 L268,117 L270,123 L269,138 L274,140 L275,149 L283,162 L283,189 L329,187 L322,179 L316,161 L309,154 L307,148 L306,133 L310,126 L310,119 L306,106 L306,95 Z",
+  livingston:"M106,90 L105,98 L101,100 L101,107 L98,109 L98,160 L92,174 L88,177 L88,181 L84,183 L85,185 L81,188 L81,191 L83,194 L115,194 L118,197 L118,204 L134,205 L134,193 L137,190 L145,190 L145,182 L147,180 L175,180 L175,163 L158,163 L155,157 L154,140 L158,138 L158,119 L160,117 L164,117 L164,110 L162,102 L158,100 L129,101 L128,98 L134,94 L133,90 Z",
+  yates:"M209,142 L203,153 L201,163 L201,181 L238,181 L239,200 L244,197 L246,202 L265,202 L267,207 L279,207 L279,163 L271,149 L270,142 Z",
+  steuben:"M149,184 L149,192 L147,194 L140,194 L138,201 L134,313 L267,313 L267,253 L248,255 L243,253 L242,202 L238,204 L234,200 L235,185 Z",
+  schuyler:"M314,192 L283,193 L282,203 L284,209 L282,211 L269,212 L265,211 L263,206 L246,206 L247,251 L279,246 L310,246 L312,256 L318,256 L326,259 L327,252 L317,252 L315,250 L316,227 Z",
+  chemung:"M271,251 L271,313 L338,313 L341,302 L337,279 L342,277 L342,253 L331,252 L332,257 L327,263 L318,263 L316,260 L309,260 L307,258 L307,250 Z"
+};
+// label position and angle (from v8 map)
+const LABELS = {monroe:[141,54],wayne:[256,50],livingston:[124,150,-68],ontario:[217,110],seneca:[296,130,72],yates:[244,170],steuben:[192,262],schuyler:[281,224,-30],chemung:[303,280,28]};
+const LV_FILL = {low:"#3E6B2F", moderate:"#EDA51A", high:"#E56B0C", veryhigh:"#CF4338"};
+const LV_INK  = {low:"#FFFFFF", moderate:"#3B2A1A", high:"#3B2A1A", veryhigh:"#FFFFFF"};
+const SITES = [
+  {name:"Watkins Glen State Park", where:"Main and Upper entrances", img:"images/01_hero_watkins-glen.jpg", credit:"Photo: New York State Parks"},
+  {name:"Finger Lakes National Forest", where:"Interloken Trail trailhead", img:"images/07_finger-lakes-national-forest.jpg", credit:"Photo: Finger Lakes National Forest"},
+  {name:"Catharine Valley Trail", where:"Watkins Glen and Montour Falls access points", img:"images/08_catharine-valley-trail.jpg", credit:"Photo: Catharine Valley Trail"},
+  {name:"Queen Catharine Marsh", where:"Loop trail parking area", img:"images/15_queen-catharine-marsh.jpg", credit:"Photo: Explore Watkins Glen"}
+];
+
+function buildMap(container, onSelect){
+  let svg = `<svg viewBox="76 -2 272 320" role="group" aria-label="Map of Finger Lakes counties, colored by this week's tick level">`;
+  for(const k in SHAPES){
+    const c = COUNTIES[k];
+    svg += `<path class="county" data-c="${k}" d="${SHAPES[k]}" fill="${LV_FILL[c.level]}" tabindex="0" role="button" aria-label="${c.name} County, ${LEVELS[c.level].name} tick level${c.pilot?', pilot county':''}"/>`;
+  }
+  for(const k in SHAPES){ if(COUNTIES[k].pilot) svg += `<path class="pilot-ring" d="${SHAPES[k]}"/>`; }
+  for(const k in LABELS){
+    const [x,y,rot]=LABELS[k], c=COUNTIES[k];
+    const tf = rot ? ` transform="rotate(${rot} ${x} ${y})"` : "";
+    svg += `<text class="clabel" x="${x}" y="${y}"${tf} fill="${LV_INK[c.level]}">${c.name}${c.pilot?' ★':''}</text>`;
+  }
+  svg += `</svg>`;
+  container.innerHTML = svg;
+  container.addEventListener("click", e=>{ const el=e.target.closest("[data-c]"); if(el) onSelect(el.dataset.c); });
+  container.addEventListener("keydown", e=>{
+    if(e.key!=="Enter" && e.key!==" ") return;
+    const el=e.target.closest("[data-c]"); if(el){ e.preventDefault(); onSelect(el.dataset.c); }
+  });
+}
+function markSel(container, list, key){
+  container.querySelectorAll(".county").forEach(p=>{ const on=p.dataset.c===key; p.classList.toggle("sel", on); if(on) p.parentNode.insertBefore(p, p.parentNode.querySelector(".pilot-ring")); });
+  list.querySelectorAll("button").forEach(b=> b.setAttribute("aria-pressed", b.dataset.c===key));
+}
+function buildList(list, mode, onPick){
+  list.innerHTML = Object.keys(COUNTIES).map(k=>{
+    const c=COUNTIES[k];
+    return `<button data-c="${k}" aria-pressed="false" class="lv-${c.level}">${mode==="level"?'<i aria-hidden="true"></i>':''}<span>${c.name}${c.pilot?' ★':''}${mode==="level"?`<br><small style="font-weight:400">${LEVELS[c.level].name}</small>`:''}</span></button>`;
+  }).join("");
+  list.addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) onPick(b.dataset.c); });
+}
+
+/* This Week map */
+const levelMap = document.getElementById("levelMap"), levelList = document.getElementById("levelList"), levelInfo=document.getElementById("levelInfo");
+function selectLevelCounty(k){
+  selectedLevelCounty = k;
+  const c = COUNTIES[k], lv = LEVELS[c.level];
+  markSel(levelMap, levelList, k);
+  levelInfo.className = "card info-panel lv-"+c.level;
+  levelInfo.style.borderLeft = "12px solid var(--lv)";
+  levelInfo.innerHTML = `<h3>${c.name} County ${c.pilot?'<span class="pill pilot-badge">★ Pilot county</span>':''}</h3>
+    <p style="margin:0 0 8px"><span class="pill" style="background:var(--lv); color:var(--lvt)">${lv.name} · ${"■".repeat(lv.n)}</span></p>
+    <p>${lv.meaning}</p>
+    <p style="margin:0 0 12px"><b>What to do:</b> ${lv.todo}</p>
+    <button class="btn alt" id="showOnMeter">Show on the level meter ↑</button>`;
+  document.getElementById("showOnMeter").onclick = ()=>{ renderMeter(k); document.getElementById("meter").scrollIntoView({behavior:"smooth", block:"center"}); };
+}
+buildMap(levelMap, selectLevelCounty);
+buildList(levelList, "level", selectLevelCounty);
+document.getElementById("dataNote").textContent = DATA_NOTE;
+
+/* Where section */
+const whereMap=document.getElementById("whereMap"), whereList=document.getElementById("whereList"), whereInfo=document.getElementById("whereInfo");
+function whereCounty(k){
+  const c=COUNTIES[k], lv=LEVELS[c.level];
+  markSel(whereMap, whereList, k);
+  whereInfo.className = "w-result lv-"+c.level;
+  whereInfo.innerHTML = `<div class="w-badge"><b>${lv.n}/4</b>${lv.name.toUpperCase()}</div>
+    <div><h3>${c.name} County ${c.pilot?'<span class="pill pilot-badge">★ Pilot</span>':''}</h3>
+    <p>${lv.meaning}</p>
+    <button class="btn alt" data-go="this-week" onclick="selectLevelCounty('${k}');renderMeter('${k}')">See the steps on This Week →</button></div>`;
+}
+buildMap(whereMap, whereCounty);
+buildList(whereList, "level", whereCounty);
+document.getElementById("whereNote").textContent = WEEK_LABEL + ". " + DATA_NOTE;
+(function(){
+  const counts={low:0,moderate:0,high:0,veryhigh:0};
+  Object.values(COUNTIES).forEach(c=>counts[c.level]++);
+  document.getElementById("whereTally").innerHTML = LV_ORDER.map(k=>`<div class="lv-${k}"><b>${counts[k]}</b>${LEVELS[k].name}</div>`).join("");
+})();
+document.getElementById("whereSites").innerHTML = SITES.map(r=>{
+  const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.name + ", NY");
+  return `<li><a class="w-site-link" href="${url}" target="_blank" rel="noopener" aria-label="${r.name}: open in Google Maps (new tab)">
+    ${r.img ? `<span class="ph" style="background-image:url('${r.img}')"></span>` : `<span class="ph" aria-hidden="true">🦆</span>`}
+    <span class="tx"><b>${r.name}</b><span>${r.where}</span><span class="maplink">📍 Open in Google Maps ↗</span></span></a>
+    ${r.credit?`<div class="cr">${r.credit}</div>`:''}</li>`;
+}).join("");
+
+/* =========================================================
+   CHECK: body areas
+   ========================================================= */
+const AREAS = [
+  {id:"hair",  name:"Hair & scalp",   pts:[[110,24]], tip:"Part your hair in sections and run your fingers along your scalp. A mirror or a helper makes this easier."},
+  {id:"ears",  name:"In & around ears", pts:[[78,56],[142,56]], tip:"Check behind and inside the folds of both ears."},
+  {id:"arms",  name:"Under arms",     pts:[[74,112],[146,112]], tip:"Lift each arm and look closely in the armpit."},
+  {id:"armsl", name:"Arms",           pts:[[52,190],[168,190]], tip:"Run your hands along both arms, including the inside of the elbow."},
+  {id:"belly", name:"Belly button",   pts:[[110,214]], tip:"Look inside and around your belly button."},
+  {id:"waist", name:"Around waist",   pts:[[88,240],[132,240]], tip:"Check along your waistband and anywhere clothing was tight."},
+  {id:"legs",  name:"Between legs",   pts:[[110,282]], tip:"Check the groin and the tops of your inner thighs."},
+  {id:"knees", name:"Backs of knees", pts:[[94,352],[126,352]], tip:"Bend each knee and check the back of it. Ticks often grab on low and crawl up."}
+];
+let checked = new Set(store.get("tra-check", []));
+const hsG = document.getElementById("hotspots"), areaList = document.getElementById("areaList");
+hsG.innerHTML = AREAS.map((a,i)=>`<g class="hs" data-a="${a.id}" tabindex="0" role="checkbox" aria-checked="false" aria-label="${i+1}. ${a.name}">${
+  a.pts.map(([x,y])=>`<circle class="ring" cx="${x}" cy="${y}" r="13"/><text class="num" x="${x}" y="${y}">${i+1}</text>`).join("")}</g>`).join("");
+areaList.innerHTML = AREAS.map((a,i)=>`<button class="area-btn" data-a="${a.id}" aria-pressed="false"><span class="n"><span>${i+1}</span></span>${a.name}</button>`).join("");
+
+function toggleArea(id){
+  const a = AREAS.find(x=>x.id===id);
+  if(checked.has(id)) checked.delete(id); else checked.add(id);
+  store.set("tra-check", [...checked]);
+  document.querySelectorAll(".hs").forEach(h=> h.classList.toggle("active", h.dataset.a===id));
+  document.getElementById("areaTip").innerHTML = `<b>${a.name}${checked.has(id)?' ✓ checked':''}:</b> ${a.tip}`;
+  renderCheck(true);
+}
+function renderCheck(announce){
+  const n = checked.size, total = AREAS.length;
+  document.querySelectorAll(".hs").forEach(h=>{ const on=checked.has(h.dataset.a); h.classList.toggle("done",on); h.setAttribute("aria-checked",on); });
+  document.querySelectorAll(".area-btn").forEach(b=> b.setAttribute("aria-pressed", checked.has(b.dataset.a)));
+  document.getElementById("ringFg").style.strokeDashoffset = 251.3*(1-n/total);
+  document.getElementById("ringTxt").textContent = `${n}/${total}`;
+  document.getElementById("checkBarFill").style.width = (n/total*100)+"%";
+  document.getElementById("checkBar").setAttribute("aria-valuenow", n);
+  document.getElementById("checkCount").textContent = `${n} of ${total} areas checked`;
+  const done = document.getElementById("doneMsg");
+  const was = !done.hidden;
+  done.hidden = n<total;
+  if(n===total && !was && announce){ done.focus({preventScroll:true}); done.scrollIntoView({behavior:"smooth", block:"center"}); }
+}
+hsG.addEventListener("click", e=>{ const h=e.target.closest(".hs"); if(h) toggleArea(h.dataset.a); });
+hsG.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ const h=e.target.closest(".hs"); if(h){ e.preventDefault(); toggleArea(h.dataset.a);} } });
+areaList.addEventListener("click", e=>{ const b=e.target.closest(".area-btn"); if(b) toggleArea(b.dataset.a); });
+document.getElementById("resetCheck").onclick = ()=>{
+  checked.clear(); store.set("tra-check", []);
+  ["rShower","rPets","rClothes","rKids"].forEach(id=>{ document.getElementById(id).checked=false; });
+  store.set("tra-remind", {});
+  document.getElementById("areaTip").innerHTML = "<b>Tip:</b> Tap a numbered circle or a button below to mark an area checked and see where ticks like to hide.";
+  document.querySelectorAll(".hs").forEach(h=>h.classList.remove("active"));
+  renderCheck(false);
+};
+const rem = store.get("tra-remind", {});
+["rShower","rPets","rClothes","rKids"].forEach(id=>{
+  const el=document.getElementById(id); el.checked=!!rem[id];
+  el.onchange=()=>{ const r=store.get("tra-remind",{}); r[id]=el.checked; store.set("tra-remind", r); };
+});
+document.getElementById("logToday").onclick = ()=>{
+  const k = dateKey(new Date()); const log = store.get("tra-log", {}); log[k]="done"; store.set("tra-log", log);
+  renderLog(); showTab("log", true);
+};
+renderCheck(false);
+
+/* =========================================================
+   FOUND ONE: stepper
+   ========================================================= */
+const STEPS = [
+  {title:"Grab fine-tipped tweezers", img:"images/18_magnify-tick-tweezers.jpg", alt:"Illustration of a tick attached to skin seen through a magnifying glass, with fine-tipped tweezers ready", credit:"Source: Cleveland Clinic",
+   body:`<ul><li>Use <b>fine-tipped tweezers</b>, not your fingers.</li><li>Grasp the tick as <b>close to the skin</b> as you can, by its head and mouthparts, not its body.</li></ul>`},
+  {title:"Pull straight up", img:"images/14_tick-removal-tweezers.jpg", alt:"Arrow showing the tick being pulled straight up and away from the skin", credit:"Source: Kaiser Permanente / Healthwise",
+   body:`<ul><li>Pull <b>straight up</b> with <b>steady, even pressure</b>.</li><li>Don’t twist or jerk the tick.</li><li>If mouthparts stay in the skin, try to remove them with tweezers. If you can’t, contact a physician or urgent care for further assistance.</li></ul>`},
+  {title:"Clean the bite area", img:"images/19_clean-bite-area.jpg", alt:"Illustration of washing the bite area on a wrist with soap and water at a sink", credit:"Source: TickTalk",
+   body:`<ul><li>Clean the bite and your hands with <b>rubbing alcohol</b> or <b>soap and water</b>.</li><li>Note the <b>date</b> and <b>where on your body</b> you were bitten.</li></ul>`},
+  {title:"Get rid of the tick", img:"images/17_tick-in-sealed-bag.png", alt:"A hand holding a small sealed plastic bag with a tick inside", credit:"Source: Bug Bite Thing",
+   body:`<ul><li>Put it in rubbing alcohol, <b>or</b></li><li>Seal it in a bag or container, <b>or</b></li><li>Wrap it tightly in tape, <b>or</b></li><li>Flush it down the toilet.</li></ul><p class="dont"><b>Never crush a tick with your fingers.</b></p>`},
+  {title:"Watch for symptoms", img:"images/16_lyme-disease-symptoms.jpg", alt:"Lyme disease symptoms. Early signs 3 to 30 days after a bite: fever, chills, headache, fatigue. Later signs: facial palsy, irregular heartbeat, dizziness, bull's-eye rash", credit:"Source: Heiden Orthopedics", call:true,
+   body:`<ul><li>For the next <b>30 days</b>, watch for a <b>rash</b>, <b>fever</b>, chills, tiredness, or muscle and joint aches.</li><li>Have a rash or fever in the next few weeks? <b>Call your doctor</b> and tell them about the tick bite.</li></ul><p class="dont"><b>Do not use nail polish, petroleum jelly, or heat at any step of the removal.</b></p>`}
+];
+let stepI = 0; const seen = new Set([0]);
+const stepDots=document.getElementById("stepDots"), stepBody=document.getElementById("stepBody");
+function renderStep(){
+  seen.add(stepI);
+  stepDots.innerHTML = STEPS.map((s,i)=>`<button data-s="${i}" class="${seen.has(i)?'seen':''}" ${i===stepI?'aria-current="step"':''} aria-label="Step ${i+1}: ${s.title}">${i+1}</button>`).join("");
+  const s = STEPS[stepI];
+  const visual = s.img
+    ? `<figure><img src="${s.img}" alt="${s.alt}" style="border-radius:12px; border:2px solid var(--line); margin:0 auto; max-height:360px; object-fit:contain"><figcaption>${s.credit}</figcaption></figure>`
+    : stepI===2 ? `<div style="font-size:5rem; text-align:center" aria-hidden="true">🧼</div>`
+    : stepI===3 ? `<div style="font-size:5rem; text-align:center" aria-hidden="true">🗑️</div>`
+    : `<div style="text-align:center"><div style="font-size:5rem" aria-hidden="true">🌡️</div><a class="btn call" href="tel:+16075358140" style="margin-top:10px">📞 (607) 535-8140</a></div>`;
+  stepBody.innerHTML = `<div><div class="step-num">Step ${stepI+1}</div><h3>${s.title}</h3>${s.body}</div>${visual}`;
+  document.getElementById("stepPrev").disabled = stepI===0;
+  document.getElementById("stepPrev").style.visibility = stepI===0 ? "hidden":"visible";
+  document.getElementById("stepNext").textContent = stepI===STEPS.length-1 ? "Watch the video ↓" : "Next step →";
+}
+stepDots.addEventListener("click", e=>{ const b=e.target.closest("button"); if(b){ stepI=+b.dataset.s; renderStep(); } });
+document.getElementById("stepPrev").onclick = ()=>{ if(stepI>0){ stepI--; renderStep(); } };
+document.getElementById("stepNext").onclick = ()=>{
+  if(stepI<STEPS.length-1){ stepI++; renderStep(); }
+  else { document.getElementById("removalVideoCredit").closest(".card").scrollIntoView({behavior:"smooth", block:"center"}); }
+};
+renderStep();
+
+/* =========================================================
+   LOG: weekly row + monthly calendar (tap = checked / not checked)
+   ========================================================= */
+function dateKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+const DAY_NAMES=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+let calMonth = (()=>{ const d=new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+function getLog(){ return store.get("tra-log", {}); }
+function isDone(log,k){ return log[k]==="done"; }
+function toggleDay(k){
+  const log=getLog();
+  if(isDone(log,k)) delete log[k]; else log[k]="done";
+  store.set("tra-log", log); renderLog();
+}
+function streakCount(log){
+  const d=new Date(); d.setHours(0,0,0,0);
+  if(!isDone(log,dateKey(d))) d.setDate(d.getDate()-1);   // today not done yet doesn't break the streak
+  let n=0; while(isDone(log,dateKey(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function renderLog(){
+  const log=getLog(), now=new Date(), todayK=dateKey(now);
+  const f = d=> d.toLocaleDateString(undefined,{weekday:"long", month:"short", day:"numeric"});
+
+  // big button
+  const tb=document.getElementById("logTodayBtn"), doneToday=isDone(log,todayK);
+  tb.setAttribute("aria-pressed", doneToday);
+  tb.textContent = doneToday ? "✓ Checked today! (tap to undo)" : "I did my tick check today";
+
+  // this week (Mon–Sun)
+  const start=new Date(now); start.setHours(0,0,0,0); start.setDate(start.getDate()-((start.getDay()+6)%7));
+  let html="", weekDone=0;
+  for(let i=0;i<7;i++){
+    const d=new Date(start); d.setDate(d.getDate()+i); const k=dateKey(d), on=isDone(log,k), future=k>todayK;
+    if(on) weekDone++;
+    html += `<button class="day ${on?'done':''} ${k===todayK?'today':''}" data-k="${k}" ${future?'disabled':''} aria-pressed="${on}" aria-label="${f(d)}${k===todayK?', today':''}: ${on?'checked':'not checked'}">
+      <span class="dn">${DAY_NAMES[i]}</span><span class="dd">${d.getDate()}</span><span class="st" aria-hidden="true">${on?'✓':''}</span></button>`;
+  }
+  document.getElementById("days").innerHTML = html;
+  const st=streakCount(log);
+  const cheer = weekDone===0 ? "Start your week with one check." : weekDone<4 ? "Nice start. Keep it going!" : weekDone<7 ? "Great habit. Almost a full week!" : "Perfect week! 🏅";
+  document.getElementById("logSummary").textContent = `${weekDone} of 7 days checked this week${st>1?` · ${st}-day streak`:''}. ${cheer}`;
+
+  // month calendar
+  const y=calMonth.getFullYear(), m=calMonth.getMonth();
+  document.getElementById("calTitle").textContent = calMonth.toLocaleDateString(undefined,{month:"long", year:"numeric"});
+  document.getElementById("calNext").disabled = (y===now.getFullYear() && m===now.getMonth());
+  const lead=(new Date(y,m,1).getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+  let g="", monthDone=0;
+  for(let i=0;i<lead;i++) g+=`<span class="cal-blank"></span>`;
+  for(let dd=1; dd<=days; dd++){
+    const d=new Date(y,m,dd), k=dateKey(d), on=isDone(log,k), future=k>todayK;
+    if(on) monthDone++;
+    const we = d.getDay()===0 || d.getDay()===6;
+    g += `<button class="cal-day ${on?'done':''} ${we?'we':''} ${k===todayK?'today':''}" data-k="${k}" ${future?'disabled':''} aria-pressed="${on}" aria-label="${d.toLocaleDateString(undefined,{month:'long',day:'numeric'})}${k===todayK?', today':''}: ${on?'checked':'not checked'}"><span class="num">${dd}</span><span class="dot" aria-hidden="true">${on?'✓':''}</span></button>`;
+  }
+  document.getElementById("calGrid").innerHTML = g;
+  const isThisMonth = (y===now.getFullYear() && m===now.getMonth());
+  const soFar = isThisMonth ? now.getDate() : days;
+  const pct = soFar ? Math.round(monthDone/soFar*100) : 0;
+  document.getElementById("calCount").textContent = `${monthDone} ${monthDone===1?'check':'checks'} this month`;
+  document.getElementById("calPct").textContent = `${monthDone} of ${soFar} days${isThisMonth?' so far':''} · ${pct}%`;
+  document.getElementById("calBar").style.width = pct+"%";
+}
+document.getElementById("logTodayBtn").onclick = ()=> toggleDay(dateKey(new Date()));
+["days","calGrid"].forEach(id=> document.getElementById(id).addEventListener("click", e=>{
+  const b=e.target.closest("button[data-k]"); if(!b||b.disabled) return;
+  const k=b.dataset.k; toggleDay(k);
+  const nb=document.querySelector(`#${id} button[data-k="${k}"]`); if(nb) nb.focus();
+}));
+document.getElementById("calPrev").onclick = ()=>{ calMonth=new Date(calMonth.getFullYear(), calMonth.getMonth()-1, 1); renderLog(); };
+document.getElementById("calNext").onclick = ()=>{ calMonth=new Date(calMonth.getFullYear(), calMonth.getMonth()+1, 1); renderLog(); };
+renderLog();
+
+/* =========================================================
+   CARD: flip, print, copy
+   ========================================================= */
+const CARD_TEXT = `TICK RISK ACTION INDEX · SCHUYLER COUNTY
+Before every hike: check the level, do the steps.
+
+Check the sign for this week's tick level:
+LOW · MODERATE · HIGH · VERY HIGH
+
+EVERY VISIT (for all levels)
+• Shower and check body within 2 hours
+   – Knees, arms, waist, hair
+• Check your pets
+
+FOR MODERATE, HIGH OR VERY HIGH LEVELS
+• Use bug spray for ticks (DEET or picaridin)
+• Tuck your pants into your socks
+• Stay mid-trail
+
+FOUND A TICK?
+• Use fine-tipped tweezers, close to the skin
+• Pull straight up with steady pressure
+• Clean the bite area and wash your hands
+• Have a rash or fever in the next few weeks? Call your doctor
+
+Enjoy the trail. Leave the ticks behind.
+
+Schuyler County Public Health: (607) 535-8140
+This week's live tick level: ${location.origin && location.origin!=="null" ? location.origin+location.pathname : "scan the QR code on the trailhead sign"}`;
+document.getElementById("cardText").value = CARD_TEXT;
+const flip=document.getElementById("flip");
+document.getElementById("flipBtn").onclick = ()=>{
+  flip.classList.toggle("flipped");
+  document.getElementById("sideNote").innerHTML = "Showing: <b>"+(flip.classList.contains("flipped")?"Back":"Front")+"</b>";
+};
+flip.addEventListener("click", ()=> document.getElementById("flipBtn").click());
+document.getElementById("printBtn").onclick = ()=>{
+  document.body.classList.add("printing-card");
+  setTimeout(()=>{ window.print(); }, 50);
+};
+window.addEventListener("afterprint", ()=> document.body.classList.remove("printing-card"));
+document.getElementById("copyBtn").onclick = async ()=>{
+  const out=document.getElementById("copied");
+  try{ await navigator.clipboard.writeText(CARD_TEXT); out.textContent="✓ Card text copied. Paste it into your notes app."; }
+  catch(e){
+    const ta=document.getElementById("cardText"); ta.focus(); ta.select();
+    try{ document.execCommand("copy"); out.textContent="✓ Card text copied."; }
+    catch(_){ out.textContent="Text selected below. Use your device’s Copy option."; }
+  }
+};
+
+/* =========================================================
+   INIT
+   ========================================================= */
+applySettings();
+renderMeter("schuyler");
+selectLevelCounty("schuyler");
+whereCounty("schuyler");
+showTab(location.hash.slice(1) || "this-week", false, !location.hash);
+</script>
+</body>
+</html>
